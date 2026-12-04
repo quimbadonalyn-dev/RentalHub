@@ -1,0 +1,417 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #171717;
+    display: flex;
+}
+/* SIDEBAR */
+.sidebar {
+    width: 244px;
+    min-height: 100vh;
+    background: #191b69;
+    color: white;
+    position: fixed;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.logo h2 {
+    font-size: 19px;
+}
+
+.logo h2 span {
+    color: #1685e8;
+}
+
+.logo small {
+    font-size: 8px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #2925ed;
+}
+
+.logout {
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+    margin-top: auto;
+    padding: 10px;
+}
+.main-content {
+    margin-left: 244px;
+    width: calc(100% - 244px);
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    font-size: 21px;
+}
+
+.topbar p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.profile-circle {
+    background: #c3ddf9;
+    border-radius: 50%;
+    padding: 9px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    border: 1px solid #ccc;
+    border-radius: 17px;
+    padding: 20px;
+    min-height: 155px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.blue {
+    background: #e5f1ff;
+    color: #1685e8;
+}
+
+.green {
+    background: #d9f8e5;
+    color: #22a653;
+}
+
+.purple {
+    background: #f4d9fa;
+    color: #d72bdc;
+}
+
+.orange {
+    background: #ffe1bd;
+    color: #ed941e;
+}
+
+.summary-card h4 {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.summary-card h2 {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.growth {
+    color: #28a65a;
+    font-size: 11px;
+    display: block;
+    font-weight: 600;
+}
+
+.summary-card small {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.charts-section {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.4fr;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.chart-box {
+    border: 1px solid #ddd;
+    padding: 18px;
+    min-height: 270px;
+    position: relative;
+}
+
+.chart-box h4 {
+    color: #191b69;
+    font-size: 12px;
+}
+
+.chart-box > small {
+    color: #999;
+    font-size: 9px;
+}
+
+.chart-box canvas {
+    max-height: 205px;
+    margin-top: 10px;
+}
+
+.chart-legend,
+.payment-legend {
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+.chart-legend p,
+.payment-legend p {
+    display: flex;
+    justify-content: space-between;
+    margin: 9px 0;
+}
+
+.payment-box canvas {
+    max-height: 210px;
+}
+
+/* RECENT BOOKINGS */
+.recent-bookings {
+    border: 1px solid #ddd;
+    padding: 20px;
+    min-height: 350px;
+}
+
+.recent-bookings h3 {
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th {
+    color: #aaa;
+    font-size: 11px;
+    text-align: left;
+    padding: 12px 8px;
+}
+
+td {
+    padding: 9px 8px;
+    font-size: 11px;
+    color: #29295f;
+}
+
+.status {
+    font-weight: 500;
+}
+
+.status.Paid {
+    color: #28a65a;
+}
+
+.status.Pending {
+    color: #edbd00;
+}
+
+.status.Canceled {
+    color: #ed5555;
+}
+
+.view-btn {
+    border: 1px solid #ddd;
+    background: white;
+    color: #191b69;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.view-btn:hover {
+    background: #eaf3ff;
+}
+
+@media (max-width: 1100px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-section {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .payment-box {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 70px;
+        padding: 10px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo div,
+    .sidebar nav a {
+        font-size: 0;
+    }
+
+    .sidebar nav a {
+        text-align: center;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 15px;
+    }
+
+    .summary-cards,
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-box {
+        grid-column: auto;
+    }
+}
+
+.logout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.logout-content {
+    background: white;
+    width: 380px;
+    max-width: 100%;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.logout-icon {
+    width: 65px;
+    height: 65px;
+    background: #eaf3ff;
+    color: #1685e8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin: 0 auto 15px;
+}
+
+.logout-content h2 {
+    color: #191b69;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.logout-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.logout-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logout-buttons button {
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cancel-logout {
+    background: white;
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+.confirm-logout {
+    background: #191b69;
+    border: none;
+    color: white;
+}
+
+.confirm-logout:hover {
+    background: #1685e8;
+}
+

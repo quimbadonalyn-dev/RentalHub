@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub | Admin Dashboard</title>
+
+    <!-- POPPINS FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CHART JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="admindashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="logo.png" alt="RentalHub Logo">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="admindashboard.html" class="active">
+                ⌂ <span>Dashboard</span>
+            </a>
+
+            <a href="bookings.html">
+                ▣ <span>Bookings</span>
+            </a>
+
+            <a href="adminequipment.html">
+                ⬡ <span>Equipment</span>
+            </a>
+
+            <a href="customers.html">
+                ♙ <span>Customers</span>
+            </a>
+
+            <a href="reports.html">
+                ▥ <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <!-- LOG OUT -->
+        <div class="sidebar-bottom">
+
+            <a href="logout.html" class="logout" onclick="openLogout(); return false;">
+                ⇥ <span>Log Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Welcome, Admin!</h1>
+                <p>Here's what's happening with your rental business today.</p>
+            </div>
+
+            <div class="admin-top">
+
+                <span class="notification">♧</span>
+
+                <div class="top-avatar">A</div>
+
+                <span>Admin</span>
+
+            </div>
+
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">▣</div>
+
+                <p>Total Bookings</p>
+                <h2 id="totalBookings">24</h2>
+
+                <small class="positive">12%</small>
+                <small class="muted">vs. last week</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">₱</div>
+
+                <p>Total Revenue</p>
+                <h2 id="totalRevenue">₱28,450</h2>
+
+                <small class="positive">18%</small>
+                <small class="muted">vs. last week</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon pink">⬡</div>
+
+                <p>Equipment Rented</p>
+                <h2 id="equipmentRented">156</h2>
+
+                <small class="positive">10%</small>
+                <small class="muted">vs. last week</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">♙</div>
+
+                <p>New Customers</p>
+                <h2 id="newCustomers">12</h2>
+
+                <small class="positive">33%</small>
+                <small class="muted">vs. last week</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- MIDDLE SECTION -->
+        <section class="middle-section">
+
+            <!-- LEFT SIDE -->
+            <div class="left-middle">
+
+                <!-- CHARTS -->
+                <div class="charts-grid">
+
+                    <div class="panel booking-panel">
+
+                        <h3>Booking Overview</h3>
+
+                        <p class="panel-subtitle">
+                            Total bookings for the last 7 days
+                        </p>
+
+                        <div class="line-chart-container">
+                            <canvas id="bookingChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel equipment-panel">
+
+                        <h3>Equipment Category</h3>
+
+                        <div class="donut-container">
+
+                            <canvas id="equipmentChart"></canvas>
+
+                            <div class="donut-center">
+                                <h2 id="totalRentals">156</h2>
+                                <p>Total Rentals</p>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-legend" id="equipmentLegend"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT BOOKINGS -->
+                <div class="panel recent-bookings">
+
+                    <div class="panel-heading">
+
+                        <h3>▣ Recent Bookings</h3>
+
+                        <a href="admin-reservations.html">View All</a>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Event Date</th>
+                                    <th>Return Date</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bookingTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="right-middle">
+
+                <!-- RECENT ACTIVITIES -->
+                <div class="panel activities-panel">
+
+                    <div class="panel-heading">
+
+                        <h3>◷ Recent Activities</h3>
+
+                        <a href="admin-reservations.html">View All</a>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-icon green">✓</div>
+
+                        <div class="activity-details">
+                            <h4>New booking confirmed</h4>
+                            <p>RH-2026-00125</p>
+                        </div>
+
+                        <small>10:24 AM</small>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-icon blue">♙</div>
+
+                        <div class="activity-details">
+                            <h4>New customer registered</h4>
+                            <p>Juan Dela Cruz</p>
+                        </div>
+
+                        <small>09:45 AM</small>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-icon purple">▤</div>
+
+                        <div class="activity-details">
+                            <h4>Payment received</h4>
+                            <p>₱1,300</p>
+                        </div>
+
+                        <small>09:32 AM</small>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-icon yellow">⬡</div>
+
+                        <div class="activity-details">
+                            <h4>Equipment returned</h4>
+                            <p>Plastic chair (16 pcs)</p>
+                        </div>
+
+                        <small>06:16 AM</small>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-icon blue">▣</div>
+
+                        <div class="activity-details">
+                            <h4>Booking created</h4>
+                            <p>RH-2026-00124</p>
+                        </div>
+
+                        <small>Yesterday</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="panel quick-actions">
+
+                    <h3>Quick Actions</h3>
+
+                    <div class="quick-grid">
+
+                        <a href="admin-reservations.html" class="quick-card quick-blue">
+                            <span>▣</span>
+                            <p>Add New Booking</p>
+                        </a>
+
+
+                        <a href="admin-equipment.html" class="quick-card quick-green">
+                            <span>⬡</span>
+                            <p>Management Equipment</p>
+                        </a>
+
+
+                        <a href="admin-customers.html" class="quick-card quick-purple">
+                            <span>♙</span>
+                            <p>View Customer</p>
+                        </a>
+
+
+                        <a href="admin-reports.html" class="quick-card quick-indigo">
+                            <span>▥</span>
+                            <p>Generate Report</p>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 RentalHub. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="admindashboard.js"></script>
+
+
+<!-- LOGOUT MODAL -->
+<div class="logout-modal" id="logoutModal">
+
+    <div class="logout-content">
+
+        <div class="logout-icon">⇥</div>
+
+        <h2>Log Out?</h2>
+
+        <p>
+            Are you sure you want to log out of your RentalHub admin account?
+        </p>
+
+        <div class="logout-buttons">
+
+            <button class="cancel-logout" onclick="closeLogout()">
+                Cancel
+            </button>
+
+            <button class="confirm-logout" onclick="confirmLogout()">
+                Yes, Log Out
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

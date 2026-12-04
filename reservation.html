@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation - RentalHub</title>
+
+    <link rel="stylesheet" href="equipment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="reservation-page">
+
+    <header class="reservation-header">
+
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="reservation-search">
+            <input type="text" placeholder="Search for equipment...">
+            <span>⌕</span>
+        </div>
+
+        <nav>
+            <a href="customer.html">Home</a>
+            <a href="equipment.html">Products</a>
+            <a href="mybooking.html">My bookings</a>
+            <a href="profile.html" class="profile-link">👤 My Profile</a>
+        </nav>
+
+
+    </header>
+
+    <main class="reservation-container">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="customer-dashboard.html">⌂ Home</a>
+            <span>›</span>
+            <a href="equipment.html">Equipment</a>
+            <span>›</span>
+            <span>Reservation</span>
+        </div>
+
+        <div class="checkout-steps">
+
+            <div class="step active">
+                <span>✓</span>
+                <div>
+                    <strong>Reservation</strong>
+                    <small>Select Equipment</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>2</span>
+                <div>
+                    <strong>Checkout</strong>
+                    <small>Your Information</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>3</span>
+                <div>
+                    <strong>Payment</strong>
+                    <small>Make Payment</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                <div>
+                    <strong>Confirmation</strong>
+                    <small>Reservation complete</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="reservation-heading">
+            <h2>Reservation</h2>
+            <p>Review your selected equipment and rental details before proceeding to checkout.</p>
+
+        <div class="reservation-layout">
+
+            <section class="selected-equipment">
+
+                <h3>Selected Equipment</h3>
+
+                <div id="reservationProducts"></div>
+
+                <div class="delivery-information">
+
+                    <div class="delivery-icon">🚚</div>
+
+                    <div>
+                        <h4>Delivery Information</h4>
+                        <p>We offer delivery services for your convenience. Delivery fee may vary depending on your location.</p>
+                        <p id="savedAddress"></p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <aside class="reservation-summary">
+
+                <h3>▤ Reservation Summary</h3>
+
+                <div class="date-group">
+                    <label>Rental Date</label>
+                    <input type="date" id="rentalDate">
+                </div>
+
+                <div class="date-group">
+                    <label>Return Date</label>
+                    <input type="date" id="returnDate">
+                </div>
+
+                <div class="date-group">
+                    <label>Duration</label>
+                    <div class="duration-display">
+                        ◷ <span id="duration">1 day</span>
+                    </div>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₱0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span id="deliveryFee">₱160</span>
+                </div>
+
+                <div class="summary-row total-row">
+                    <strong>Total</strong>
+                    <strong id="grandTotal">₱160</strong>
+                </div>
+
+                <button class="checkout-button" onclick="proceedToCheckout()">
+                    → &nbsp; Proceed to Checkout
+                </button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <footer class="reservation-footer">
+
+        <div class="footer-logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <p>2026 RentalHub. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="reservation.js"></script>
+
+</body>
+</html>

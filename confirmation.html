@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirmation - RentalHub</title>
+
+    <link rel="stylesheet" href="equipment.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="confirmation-page">
+
+    <!-- HEADER -->
+    <header class="confirmation-header">
+
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="confirmation-search">
+            <input type="text" placeholder="Search for equipment...">
+            <span>⌕</span>
+        </div>
+
+        <nav>
+            <a href="customer.html">Home</a>
+            <a href="equipment.html">Products</a>
+            <a href="mybooking.html">My bookings</a>
+            <a href="profile.html" class="profile-link">👤 My Profile</a>
+        </nav>
+
+        
+    </header> 
+    <main class="confirmation-container">
+
+        <!-- BREADCRUMB -->
+        <div class="confirmation-breadcrumb">
+            <a href="customer-dashboard.html">⌂ Home</a>
+            <span>›</span>
+            <a href="equipment.html">Equipment</a>
+            <span>›</span>
+            <a href="reservation.html">Reservation</a>
+            <span>›</span>
+            <a href="checkout.html">Checkout</a>
+            <span>›</span>
+            <a href="payment.html">Payment</a>
+            <span>›</span>
+            <span>Confirmation</span>
+        </div>
+
+
+        <div class="confirmation-steps">
+
+            <div class="step completed">
+                <span>✓</span>
+                <div>
+                    <strong>Reservation</strong>
+                    <small>Select Equipment</small>
+                </div>
+            </div>
+
+            <div class="step completed">
+                <span>✓</span>
+                <div>
+                    <strong>Checkout</strong>
+                    <small>Your Information</small>
+                </div>
+            </div>
+
+            <div class="step completed">
+                <span>✓</span>
+                <div>
+                    <strong>Payment</strong>
+                    <small>Make Payment</small>
+                </div>
+            </div>
+
+            <div class="step active">
+                <span>4</span>
+                <div>
+                    <strong>Confirmation</strong>
+                    <small>Reservation complete</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="confirmation-layout">
+
+            <!-- LEFT CONTENT -->
+            <section class="confirmation-details">
+
+                <!-- SUCCESS MESSAGE -->
+                <div class="reservation-success">
+
+                    <div class="success-icon">✓</div>
+
+                    <div>
+                        <h2>Reservation Submitted!</h2>
+
+                        <p>
+                            Your reservation has been successfully submitted.
+                            We will review your request and get back to you soon.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="reservation-id-box">
+
+                    <p>Reservation ID</p>
+
+                    <div class="reservation-id-content">
+
+                        <h2 id="reservationID">RH-2026-00001</h2>
+
+                        <button onclick="copyReservationID()">
+                            ▢ &nbsp; Copy ID
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="confirmation-customer">
+
+                    <div class="customer-info-item">
+                        <span class="info-icon">♙</span>
+
+                        <div>
+                            <small>Customer</small>
+                            <strong id="customerName">Customer Name</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="customer-info-item">
+                        <span class="info-icon">▦</span>
+
+                        <div>
+                            <small>Event Date</small>
+                            <strong id="eventDate">-</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="customer-info-item">
+                        <span class="info-icon">▦</span>
+
+                        <div>
+                            <small>Return Date</small>
+                            <strong id="returnDate">-</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="customer-info-item">
+                        <span class="info-icon">◷</span>
+
+                        <div>
+                            <small>Duration</small>
+                            <strong id="rentalDuration">-</strong>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="confirmation-equipment">
+
+                    <h2>🛒 Equipment Rented</h2>
+
+                    <div id="confirmationProducts"></div>
+
+                </div>
+
+
+                <!-- TOTAL AMOUNT -->
+                <div class="confirmation-total">
+
+                    <span>◉ &nbsp; Total Amount</span>
+
+                    <strong id="confirmationTotal">₱0.00</strong>
+
+                </div>
+
+                <div class="confirmation-buttons">
+
+                    <button
+                        class="view-reservation-button"
+                        onclick="window.location.href='mybooking.html'"
+                    >
+                        View My Reservation
+                    </button>
+
+                    <button
+                        class="back-products-button"
+                        onclick="window.location.href='equipment.html'"
+                    >
+                        Back to Products
+                    </button>
+
+                </div>
+
+            </section>
+
+            <aside class="confirmation-sidebar">
+
+                <!-- RESERVATION STATUS -->
+                <div class="reservation-status-card">
+
+                    <h2>Reservation Status</h2>
+
+                    <div class="status-timeline">
+
+                        <div class="status-item done">
+                            <span>✓</span>
+
+                            <div>
+                                <strong>Reservation Submitted</strong>
+                                <small id="submissionDate">Just now</small>
+                            </div>
+                        </div>
+
+
+                        <div class="status-item current">
+                            <span>●</span>
+
+                            <div>
+                                <strong>Pending Confirmation</strong>
+                                <small>We are reviewing your reservation.</small>
+                            </div>
+                        </div>
+
+
+                        <div class="status-item">
+                            <span>○</span>
+
+                            <div>
+                                <strong>Confirmed</strong>
+                                <small>This will be updated soon.</small>
+                            </div>
+                        </div>
+
+
+                        <div class="status-item">
+                            <span>○</span>
+
+                            <div>
+                                <strong>Equipment Rented</strong>
+                                <small>This will be updated soon.</small>
+                            </div>
+                        </div>
+
+
+                        <div class="status-item">
+                            <span>○</span>
+
+                            <div>
+                                <strong>Completed</strong>
+                                <small>This will be updated soon.</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="confirmation-help">
+
+                    <div class="help-heading">
+                        <span>♧</span>
+
+                        <div>
+                            <h2>Need Help?</h2>
+
+                            <p>
+                                If you have any questions or need to make changes
+                                to your reservation, feel free to contact us.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p>☎ +63 912 345 6789</p>
+                    <p>✉ support@rentalhub.com</p>
+
+                    <a href="contact.html" class="contact-supplier-button">
+                        ✉ &nbsp; Contact Supplier
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="confirmation-footer">
+
+        <div class="footer-logo">
+
+            <img src="images/logo.png" alt="RentalHub Logo">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+
+        </div>
+
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <p>2026 RentalHub. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="confirmation.js"></script>
+
+</body>
+</html>

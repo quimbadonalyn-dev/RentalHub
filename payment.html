@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - RentalHub</title>
+
+    <link rel="stylesheet" href="equipment.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="payment-page">
+
+    <!-- HEADER -->
+    <header class="payment-header">
+
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="payment-search">
+            <input type="text" placeholder="Search for equipment...">
+            <span>⌕</span>
+        </div>
+
+        <nav>
+            <a href="customer.html">Home</a>
+            <a href="equipment.html">Products</a>
+            <a href="mybooking.html">My bookings</a>
+            <a href="profile.html" class="profile-link">👤 My Profile</a>
+        </nav>
+
+        <div class="payment-icons">
+            <span>🔔</span>
+            <span>👤</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="payment-container">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="customer-dashboard.html">⌂ Home</a>
+            <span>›</span>
+            <a href="equipment.html">Equipment</a>
+            <span>›</span>
+            <a href="booking.html">Reservation</a>
+            <span>›</span>
+            <a href="checkout.html">Checkout</a>
+            <span>›</span>
+            <span>Payment</span>
+        </div>
+
+
+        <!-- PROGRESS STEPS -->
+        <div class="checkout-steps">
+
+            <div class="step completed">
+                <span>✓</span>
+                <div>
+                    <strong>Reservation</strong>
+                    <small>Select Equipment</small>
+                </div>
+            </div>
+
+            <div class="step completed">
+                <span>✓</span>
+                <div>
+                    <strong>Checkout</strong>
+                    <small>Your Information</small>
+                </div>
+            </div>
+
+            <div class="step active">
+                <span>3</span>
+                <div>
+                    <strong>Payment</strong>
+                    <small>Make Payment</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                <div>
+                    <strong>Confirmation</strong>
+                    <small>Reservation complete</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT LAYOUT -->
+        <div class="payment-layout">
+
+            <!-- LEFT SIDE -->
+            <section class="payment-method-section">
+
+                <h2>▱ Payment Method</h2>
+
+                <p class="payment-description">
+                    Choose your preferred payment method and complete your payment.
+                </p>
+
+
+                <!-- PAYMENT METHODS -->
+                <div class="payment-methods">
+
+                    <label class="payment-option selected">
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="card"
+                            checked
+                        >
+
+                        <div class="payment-option-content">
+                            <span class="payment-symbol">▱</span>
+                            <strong>Credit / Debit Card</strong>
+                            <small>Visa, Mastercard, JCB</small>
+                        </div>
+                    </label>
+
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="gcash"
+                        >
+
+                        <div class="payment-option-content">
+                            <span class="payment-symbol">G</span>
+                            <strong>GCash</strong>
+                            <small>Pay with GCash</small>
+                        </div>
+                    </label>
+
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="bank"
+                        >
+
+                        <div class="payment-option-content">
+                            <span class="payment-symbol">▥</span>
+                            <strong>Bank Transfer</strong>
+                            <small>BDO, BPI, etc.</small>
+                        </div>
+                    </label>
+
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="cod"
+                        >
+
+                        <div class="payment-option-content">
+                            <span class="payment-symbol">▣</span>
+                            <strong>Cash on Delivery</strong>
+                            <small>Pay upon delivery</small>
+                        </div>
+                    </label>
+
+                </div>
+
+
+                <!-- PAYMENT FORM -->
+                <form id="paymentForm">
+
+                    <!-- CARD DETAILS -->
+                    <div class="payment-details" id="cardDetails">
+
+                        <h3>▱ Card Details</h3>
+
+                        <div class="payment-form-grid">
+
+                            <div class="payment-form-group">
+                                <label for="cardNumber">Card Number <span>*</span></label>
+
+                                <input
+                                    type="text"
+                                    id="cardNumber"
+                                    placeholder="1234 5678 9012 3456"
+                                    maxlength="19"
+                                >
+                            </div>
+
+
+                            <div class="payment-form-group">
+                                <label for="cardName">Name on Card <span>*</span></label>
+
+                                <input
+                                    type="text"
+                                    id="cardName"
+                                    placeholder="Juan Dela Cruz"
+                                >
+                            </div>
+
+
+                            <div class="payment-form-group">
+                                <label for="expiryDate">Expiry Date <span>*</span></label>
+
+                                <input
+                                    type="text"
+                                    id="expiryDate"
+                                    placeholder="MM/YYYY"
+                                    maxlength="7"
+                                >
+                            </div>
+
+
+                            <div class="payment-form-group">
+                                <label for="cvv">CVV <span>*</span></label>
+
+                                <input
+                                    type="password"
+                                    id="cvv"
+                                    placeholder="123"
+                                    maxlength="4"
+                                >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="payment-details hidden" id="gcashDetails">
+
+                        <h3>GCash Details</h3>
+
+                        <div class="payment-form-group">
+                            <label for="gcashNumber">GCash Mobile Number <span>*</span></label>
+
+                            <input
+                                type="tel"
+                                id="gcashNumber"
+                                placeholder="09XX XXX XXXX"
+                                maxlength="11"
+                            >
+                        </div>
+
+                        <p class="payment-note">
+                            This is a demonstration only. No actual GCash transaction will be made.
+                        </p>
+
+                    </div>
+
+                    <div class="payment-details hidden" id="bankDetails">
+
+                        <h3>Bank Transfer Details</h3>
+
+                        <div class="payment-form-group">
+                            <label for="bankName">Select Bank <span>*</span></label>
+
+                            <select id="bankName">
+                                <option value="">Choose your bank</option>
+                                <option>BDO</option>
+                                <option>BPI</option>
+                                <option>Landbank</option>
+                                <option>Metrobank</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <p class="payment-note">
+                            This is a demonstration only. No actual bank transfer will be processed.
+                        </p>
+
+                    </div>
+
+                    <div class="payment-details hidden" id="codDetails">
+
+                        <h3>Cash on Delivery</h3>
+
+                        <p class="payment-note">
+                            You can pay the rental amount upon delivery of your reserved equipment.
+                        </p>
+
+                    </div>
+                    <div class="secure-payment">
+
+                        <span>♢</span>
+
+                        <div>
+                            <strong>Your payment information is secure</strong>
+
+                            <p>
+                                This is a school project demonstration. No real payment information is processed.
+                            </p>
+                        </div>
+
+                    </div>
+                    <div class="payment-actions">
+
+                        <button
+                            type="button"
+                            class="back-checkout-button"
+                            onclick="window.location.href='checkout.html'"
+                        >
+                            ← Back to Checkout
+                        </button>
+
+                        <button type="submit" class="confirmation-button">
+                            ▱ &nbsp; Proceed to Confirmation →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <aside class="payment-summary">
+
+                <h2>▤ Booking Summary</h2>
+
+                <div id="paymentProducts"></div>
+
+                <div class="payment-date-details">
+
+                    <div>
+                        <span>▦ Rental Date</span>
+                        <strong id="paymentRentalDate">-</strong>
+                    </div>
+
+                    <div>
+                        <span>▦ Return Date</span>
+                        <strong id="paymentReturnDate">-</strong>
+                    </div>
+
+                    <div>
+                        <span>◷ Duration</span>
+                        <strong id="paymentDuration">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="payment-summary-divider"></div>
+
+                <div class="payment-price-row">
+                    <span>Subtotal</span>
+                    <span id="paymentSubtotal">₱0</span>
+                </div>
+
+                <div class="payment-price-row">
+                    <span>Delivery Fee</span>
+                    <span id="paymentDeliveryFee">₱0</span>
+                </div>
+
+                <div class="payment-price-row payment-total">
+                    <strong>Total</strong>
+                    <strong id="paymentGrandTotal">₱0</strong>
+                </div>
+
+                <div class="payment-security-box">
+
+                    <span>♢</span>
+
+                    <div>
+                        <strong>Secure Payment</strong>
+                        <small>Your payment information is encrypted and secure.</small>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="checkout-footer">
+
+        <div class="footer-logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <p>2026 RentalHub. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="payment.js"></script>
+
+</body>
+</html>

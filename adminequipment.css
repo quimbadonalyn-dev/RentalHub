@@ -1,0 +1,670 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #222;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background: #191b69;
+    color: white;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 10px;
+    margin-bottom: 45px;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.brand h2 {
+    font-size: 17px;
+}
+
+.brand h2 span {
+    color: #1685e8;
+}
+
+.brand small {
+    font-size: 8px;
+    color: #ddd;
+}
+
+.side-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.side-menu a,
+.logout {
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.side-menu a:hover,
+.side-menu a.active {
+    background: #2925e8;
+}
+
+.logout {
+    margin-top: auto;
+    padding: 15px;
+    font-size: 20px;
+}
+
+.logout span {
+    font-size: 12px;
+}
+
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 30px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 35px;
+}
+
+.header-icon {
+    font-size: 38px;
+    color: #333;
+}
+
+.page-header h1 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.page-header p {
+    font-size: 9px;
+    color: #aaa;
+}
+
+.admin-info {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+}
+
+.notification {
+    font-size: 22px;
+}
+
+.admin-avatar {
+    width: 30px;
+    height: 30px;
+    background: #cce5ff;
+    color: #1685e8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+
+.equipment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+    gap: 25px;
+    align-items: stretch;
+}
+
+.form-panel,
+.review-panel {
+    border: 1px solid #ccc;
+    padding: 22px 16px;
+    min-width: 0;
+}
+
+.form-section h3 {
+    color: #191b69;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.form-section label,
+.review-panel h4 {
+    font-size: 10px;
+}
+
+.required {
+    color: #e34b4b;
+}
+
+
+.image-upload-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.upload-box {
+    width: 215px;
+    height: 108px;
+    border: 1px dashed #78b9f2;
+    background: #edf6ff;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #333;
+}
+
+.upload-box:hover {
+    background: #e1f0ff;
+}
+
+.upload-icon {
+    font-size: 22px;
+}
+
+.upload-box span:nth-child(2) {
+    font-size: 10px;
+}
+
+.upload-box small {
+    color: #888;
+    font-size: 8px;
+}
+
+.thumbnail-list {
+    display: flex;
+    gap: 12px;
+}
+
+.thumbnail {
+    width: 95px;
+    height: 95px;
+    position: relative;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail.selected {
+    border: 3px solid #1685e8;
+}
+
+.thumbnail span {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #1685e8;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+}
+
+.thumbnail.selected span {
+    display: block;
+}
+
+/* BASIC INFORMATION */
+
+.basic-section {
+    margin-top: 72px;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #dce3e9;
+    border-radius: 9px;
+    padding: 0 12px;
+    font-size: 10px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1685e8;
+}
+
+.description-group {
+    margin: 15px 5px 25px;
+}
+
+.form-group textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 78px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.price-stock-row {
+    grid-template-columns: 1fr 0.8fr;
+}
+
+.price-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    height: 36px;
+    padding-left: 12px;
+}
+
+.price-input span {
+    font-size: 11px;
+}
+
+.price-input input {
+    border: none;
+    height: 32px;
+    outline: none;
+}
+
+/* TOGGLE SWITCHES */
+
+.toggle-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.toggle-group > label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.toggle-description {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    color: #888;
+}
+
+.switch {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    display: inline-block;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #bbb;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 2px;
+    top: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background: #28a653;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+.available-text {
+    color: #28a653;
+}
+
+/* FORM BUTTONS */
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.form-buttons button {
+    padding: 9px 22px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: white;
+    border: 1px solid #aaa;
+    color: #1685e8;
+}
+
+.save-btn {
+    background: #0788ef;
+    border: 1px solid #0788ef;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #006dcc;
+}
+
+/* EQUIPMENT REVIEW */
+
+.review-panel h3 {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.review-image {
+    width: 100%;
+    height: 225px;
+    object-fit: contain;
+    background: #f7f7f7;
+}
+
+.review-panel h2 {
+    color: #34349a;
+    font-size: 14px;
+    margin: 12px 10px 2px;
+}
+
+.review-price {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 10px 12px;
+}
+
+.review-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid #ccc;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.review-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.review-stats span {
+    font-size: 8px;
+    color: #888;
+}
+
+.review-stats strong {
+    font-size: 8px;
+    font-weight: 500;
+}
+
+.status-available {
+    color: #28a653;
+}
+
+.status-unavailable {
+    color: #e34b4b;
+}
+
+.review-description {
+    margin: 38px 10px;
+}
+
+.review-description h4 {
+    color: #34349a;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.review-description p {
+    font-size: 9px;
+    color: #888;
+    line-height: 1.6;
+}
+
+.help-box {
+    background: #eaf4ff;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+.help-box h4 {
+    color: #191b69;
+    font-size: 12px;
+}
+
+.help-box p {
+    color: #555;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.help-contact {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    font-size: 9px;
+}
+
+
+@media (max-width: 1050px) {
+    .equipment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .review-panel {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .side-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .logout {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 18px 12px;
+    }
+
+    .page-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-info {
+        margin-left: auto;
+    }
+
+    .input-row,
+    .toggle-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .basic-section {
+        margin-top: 40px;
+    }
+
+    .image-upload-area {
+        align-items: flex-start;
+    }
+
+    .thumbnail {
+        width: 75px;
+        height: 75px;
+    }
+
+    .review-image {
+        height: 190px;
+    }
+}
+
+.logout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.logout-content {
+    background: white;
+    width: 380px;
+    max-width: 100%;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.logout-icon {
+    width: 65px;
+    height: 65px;
+    background: #eaf3ff;
+    color: #1685e8;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin: 0 auto 15px;
+}
+
+.logout-content h2 {
+    color: #191b69;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.logout-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.logout-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logout-buttons button {
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cancel-logout {
+    background: white;
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+.confirm-logout {
+    background: #191b69;
+    border: none;
+    color: white;
+}
+
+.confirm-logout:hover {
+    background: #1685e8;
+}

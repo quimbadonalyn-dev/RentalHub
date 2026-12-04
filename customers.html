@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub | Customers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="customers.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="logo.png" alt="cit_g1">
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <nav class="side-menu">
+            <a href="admindashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="bookings.html">▣ <span>Bookings</span></a>
+            <a href="adminequipment.html">⬡ <span>Equipment</span></a>
+            <a href="customers.html" class="active">♙ <span>Customers</span></a>
+            <a href="reports.html">▥ <span>Reports</span></a>
+        </nav>
+
+        <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥ Log Out</a>
+
+        </a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-title">
+                <h1>♙ Customers</h1>
+                <p>Manage your customer information and view their activity</p>
+            </div>
+
+            <div class="admin-info">
+                <span class="notification">♧</span>
+                <div class="admin-avatar">A</div>
+                <span>Admin</span>
+                <span>⌄</span>
+            </div>
+
+        </header>
+
+        <section class="customer-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <div>
+                    <p>Total Customer</p>
+                    <h2 id="totalCustomers">0</h2>
+                    <small>All registered customers</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Active Customer</p>
+                    <h2 id="activeCustomers">0</h2>
+                    <small>Currently active</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <p>New This Month</p>
+                    <h2 id="newCustomers">0</h2>
+                    <small>Recently registered</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">♧</div>
+                <div>
+                    <p>Inactive Customer</p>
+                    <h2 id="inactiveCustomers">0</h2>
+                    <small>Currently inactive</small>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="filter-section">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="searchInput"
+                       placeholder="Search by customer name, email or phone number...">
+            </div>
+
+            <select id="dateFilter" class="filter-control">
+                <option value="all">All Registration Dates</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+            </select>
+
+            <select id="statusFilter" class="filter-control">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Pending">Pending</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <select id="paymentFilter" class="filter-control">
+                <option value="all">All Payments</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+            </select>
+
+            <button class="reset-btn" onclick="resetFilters()">⟳ Reset</button>
+
+        </section>
+
+        <section class="table-section">
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll">
+                            </th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Date & Time</th>
+                            <th>Total Bookings</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customersTable"></tbody>
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <p id="resultCount">Showing 0 customers</p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<div class="modal" id="customerModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Customer Details</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <div id="customerDetails"></div>
+
+        <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+<script src="customers.js"></script>
+
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-content">
+        <div class="logout-icon">⇥</div>
+
+        <h2>Log Out?</h2>
+        <p>Are you sure you want to log out of your RentalHub admin account?</p>
+
+        <div class="logout-buttons">
+            <button class="cancel-logout" onclick="closeLogout()">Cancel</button>
+            <button class="confirm-logout" onclick="confirmLogout()">Yes, Log Out</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

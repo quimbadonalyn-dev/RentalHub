@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reservations - RentalHub</title>
+
+    <link rel="stylesheet" href="equipment.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="my-bookings-page">
+
+    <header class="my-bookings-header">
+
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="my-bookings-search">
+            <input type="text" id="bookingSearch" placeholder="Search reservation ID or equipment...">
+            <span>⌕</span>
+        </div>
+
+        <nav>
+            <a href="customer.html">Home</a>
+            <a href="equipment.html">Products</a>
+            <a href="mybooking.html" class="active">My bookings</a>
+            <a href="profile.html" class="profile-link">👤 My Profile</a>
+        </nav>
+
+
+    </header>
+
+    <main class="my-bookings-container">
+
+        <div class="my-bookings-heading">
+            <div>
+                <h1>My Reservations</h1>
+                <p>Manage and track all your equipment reservations.</p>
+            </div>
+
+            <a href="equipment.html" class="new-booking-button">
+                + Book Equipment
+            </a>
+        </div>
+
+        <section class="booking-statistics">
+
+            <div class="booking-stat-card">
+                <span class="stat-icon">▤</span>
+                <div>
+                    <small>Total Reservations</small>
+                    <h2 id="totalBookings">10</h2>
+                </div>
+            </div>
+
+            <div class="booking-stat-card">
+                <span class="stat-icon pending-icon">◷</span>
+                <div>
+                    <small>Pending</small>
+                    <h2 id="pendingBookings">2</h2>
+                </div>
+            </div>
+
+            <div class="booking-stat-card">
+                <span class="stat-icon confirmed-icon">✓</span>
+                <div>
+                    <small>Confirmed</small>
+                    <h2 id="confirmedBookings">3</h2>
+                </div>
+            </div>
+
+            <div class="booking-stat-card">
+                <span class="stat-icon completed-icon">★</span>
+                <div>
+                    <small>Completed</small>
+                    <h2 id="completedBookings">5</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="booking-list-section">
+
+            <div class="booking-list-heading">
+                <div>
+                    <h2>Reservation History</h2>
+                    <p>Here are all your submitted reservations.</p>
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all">All Reservations</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div id="bookingList" class="booking-list">
+
+                <div class="empty-bookings">
+                    <span>▤</span>
+                    <h3>No Reservations Yet</h3>
+                    <p>Your submitted reservations will appear here.</p>
+                    <a href="equipment.html">Browse Equipment</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="booking-modal" id="bookingDetailsModal">
+
+        <div class="booking-modal-content">
+
+            <button class="close-booking-modal" onclick="closeBookingDetails()">×</button>
+
+            <h2>Reservation Details</h2>
+
+            <div id="bookingDetailsContent"></div>
+
+        </div>
+
+    </div>
+
+    <footer class="my-bookings-footer">
+
+        <div class="footer-logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <p>2026 RentalHub. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="mybooking.js"></script>
+
+</body>
+</html>

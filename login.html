@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub - Customer Login</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-page">
+
+        <div class="left-section">
+
+            <div class="logo">
+                <img src="logo.png" alt="cit_g1">
+                <div>
+                    <h1>Rental<span>Hub</span></h1>
+                    <p>Rent. Plan. Celebrate</p>
+                </div>
+            </div>
+
+            <div class="welcome">
+                <h2>Welcome Back,<br>Valued Customer!</h2>
+                <p>
+                    Login to your account to manage your
+                    reservation, view bookings, and more.
+                </p>
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">▦</div>
+                    <p>View<br>Reservation</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">◇</div>
+                    <p>Track<br>Bookings</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">♙</div>
+                    <p>Manage<br>Your Account</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="right-section">
+
+            <div class="login-box">
+
+                <h2>Customer Login</h2>
+                <p class="subtitle">Enter email and password to continue</p>
+
+                <form id="loginForm">
+
+                    <div class="input-box">
+                        <span>♙</span>
+                        <input type="text" id="username"
+                            placeholder="Username" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span>♙</span>
+                        <input type="password" id="password"
+                            placeholder="Password" required>
+                    </div>
+
+                    <div class="login-options">
+
+                        <label>
+                            <input type="checkbox" id="rememberMe" checked>
+                            Remember Me
+                        </label>
+
+                        <a href="#" id="forgotPassword">Forgot Password?</a>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Login
+                    </button>
+
+                    <p id="loginMessage"></p>
+
+                </form>
+
+                <button type="button" class="create-button"
+                    onclick="window.location.href='register.html'">
+                    Create an Account
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>

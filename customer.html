@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | RentalHub</title>
+
+    <link rel="stylesheet" href="customer.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav id="navMenu">
+            <a href="customer.html" class="active">Home</a>
+            <a href="equipment.html">Equipment</a>
+            <a href="mybooking.html">My Bookings</a>
+            <a href="profile.html" class="profile-link">👤 My Profile</a>
+        </nav>
+    </header>
+
+    <section class="welcome-section">
+
+        <div class="welcome-text">
+            <h1>Welcome Customer! 👋</h1>
+
+            <p>
+                Plan your perfect event with the right equipment.
+                Browse, reserve, and celebrate with us!
+            </p>
+
+            <a href="equipment.html" class="browse-btn">
+                Browse Equipment
+            </a>
+        </div>
+
+        <div class="welcome-image">
+            <img src="picture.png" alt="cit_g1">
+        </div>
+
+    </section>
+
+    <main class="dashboard-container">
+
+        <section class="search-section">
+
+            <div>
+                <h2>Find the Equipment You Need</h2>
+                <p>Search for equipment for your next event.</p>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search equipment..."
+                >
+
+                <button onclick="searchEquipment()">Search</button>
+            </div>
+
+        </section>
+
+        <section class="categories-section">
+
+            <h2>Equipment Categories</h2>
+
+            <div class="categories">
+
+                <a href="equipment.html?category=tables" class="category-card">
+                    <span>🪑</span>
+                    <h3>Tables & Chairs</h3>
+                </a>
+
+                <a href="equipment.html?category=tents" class="category-card">
+                    <span>⛺</span>
+                    <h3>Tents</h3>
+                </a>
+
+                <a href="equipment.html?category=sounds" class="category-card">
+                    <span>🔊</span>
+                    <h3>Sound Systems</h3>
+                </a>
+
+                <a href="equipment.html?category=lights" class="category-card">
+                    <span>💡</span>
+                    <h3>Lights</h3>
+                </a>
+
+                <a href="equipment.html?category=decorations" class="category-card">
+                    <span>🎉</span>
+                    <h3>Decorations</h3>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="equipment-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Featured Equipment</h2>
+                    <p>Check out some of our event essentials.</p>
+                </div>
+
+                <a href="equipment.html">View All →</a>
+            </div>
+
+
+            <div class="equipment-list">
+
+                <div class="equipment-card">
+
+                    <img src="table.png" alt="cit_g1">
+
+                    <div class="equipment-info">
+                        <h3>Tables</h3>
+                        <p>Perfect for parties and gatherings.</p>
+                        <h4>₱150 <small>/ set</small></h4>
+
+                        <button onclick="bookEquipment('Tables')">
+                            Book Now
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="equipment-card">
+
+                    <img src="tent.png" alt="cit_g1">
+
+                    <div class="equipment-info">
+                        <h3>Event Tent</h3>
+                        <p>Provides shelter for outdoor events.</p>
+                        <h4>₱350 <small>/ day</small></h4>
+
+                        <button onclick="bookEquipment('Event Tent')">
+                            Book Now
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="equipment-card">
+
+                    <img src="speaker.png" alt="cit_g1">
+
+                    <div class="equipment-info">
+                        <h3>Sound System</h3>
+                        <p>Great for music and announcements.</p>
+                        <h4>₱1,500 <small>/ day</small></h4>
+
+                        <button onclick="bookEquipment('Sound System')">
+                            Book Now
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="booking-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Recent Bookings</h2>
+                    <p>Keep track of your equipment reservations.</p>
+                </div>
+
+                <a href="my-bookings.html">View All →</a>
+            </div>
+
+
+            <div class="booking-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Equipment</th>
+                            <th>Rental Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Tables & Chairs</td>
+                            <td>December 10, 2026</td>
+                            <td>₱500</td>
+                            <td><span class="pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Sound System</td>
+                            <td>December 15, 2026</td>
+                            <td>₱1,000</td>
+                            <td><span class="approved">Approved</span></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 RentalHub. All Rights Reserved.</p>
+        <p>Rent. Plan. Celebrate. 💙</p>
+    </footer>
+
+
+    <script src="customer.js"></script>
+
+
+</body>
+</html>

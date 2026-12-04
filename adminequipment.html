@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub | Add / Edit Equipment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="adminequipment.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="logo.png" alt="cit_g1">
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <nav class="side-menu">
+            <a href="admindashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="bookings.html">▣ <span>Bookings</span></a>
+            <a href="adminequipment.html" class="active">⬡ <span>Equipment</span></a>
+            <a href="customers.html">♙ <span>Customers</span></a>
+            <a href="reports.html">▥ <span>Reports</span></a>
+        </nav>
+
+        <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥ Log Out</a>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div class="header-icon">⬡</div>
+            <div>
+                <h1>Add / Edit Equipment</h1>
+                <p>Update equipment details, pricing, and availability</p>
+            </div>
+
+            <div class="admin-info">
+                <span class="notification">♧</span>
+                <div class="admin-avatar">A</div>
+                <span>Admin</span>
+                <span>⌄</span>
+            </div>
+        </header>
+
+
+        <div class="equipment-layout">
+
+            <!-- LEFT: EQUIPMENT FORM -->
+            <section class="form-panel">
+
+                <form id="equipmentForm">
+
+                    <!-- IMAGE UPLOAD -->
+                    <div class="form-section">
+                        <h3>Image Upload</h3>
+                        <label>Image <span class="required">*</span></label>
+
+                        <div class="image-upload-area">
+
+                            <label for="imageInput" class="upload-box">
+                                <span class="upload-icon">☁</span>
+                                <span>Click to upload or drag and drop</span>
+                                <small>PNG, JPG, JPEG (Max 5MB)</small>
+                            </label>
+
+                            <input type="file" id="imageInput"
+                                   accept="image/png,image/jpeg,image/jpg" hidden>
+
+                            <div class="thumbnail-list" id="thumbnailList">
+                                <div class="thumbnail selected">
+                                    <img id="thumbnailPreview"
+                                         src="images/table.jpg"
+                                         alt="Equipment preview">
+                                    <span>✓</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- BASIC INFORMATION -->
+                    <div class="form-section basic-section">
+
+                        <h3>Basic Information</h3>
+
+                        <div class="input-row">
+
+                            <div class="form-group">
+                                <label for="equipmentName">
+                                    Equipment Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="equipmentName"
+                                       value="Round Banquet Table" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="equipmentCategory">
+                                    Category <span class="required">*</span>
+                                </label>
+                                <select id="equipmentCategory" required>
+                                    <option value="Tables" selected>Tables</option>
+                                    <option value="Chairs">Chairs</option>
+                                    <option value="Tents">Tents</option>
+                                    <option value="Speakers">Speakers</option>
+                                    <option value="LED Lights">LED Lights</option>
+                                    <option value="Decorations">Decorations</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group description-group">
+                            <label for="equipmentDescription">Description</label>
+                            <textarea id="equipmentDescription" rows="4">6ft round table, good for events and parties.</textarea>
+                        </div>
+
+
+                        <div class="input-row price-stock-row">
+
+                            <div class="form-group">
+                                <label for="equipmentPrice">
+                                    Rental Price (per day) <span class="required">*</span>
+                                </label>
+                                <div class="price-input">
+                                    <span>₱</span>
+                                    <input type="number" id="equipmentPrice"
+                                           value="150" min="0" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="equipmentStock">
+                                    Stock Quantity <span class="required">*</span>
+                                </label>
+                                <input type="number" id="equipmentStock"
+                                       value="15" min="0" required>
+                            </div>
+
+                        </div>
+
+
+                        <!-- TOGGLES -->
+                        <div class="toggle-row">
+
+                            <div class="toggle-group">
+                                <label>Status</label>
+                                <div class="toggle-description">
+                                    <label class="switch">
+                                        <input type="checkbox" id="availabilityToggle" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span id="availabilityText" class="available-text">
+                                        Available
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="toggle-group">
+                                <label>Featured</label>
+                                <div class="toggle-description">
+                                    <label class="switch">
+                                        <input type="checkbox" id="featuredToggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span id="featuredText">Mark as featured</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+                        <div class="form-buttons">
+                            <button type="button" class="cancel-btn"
+                                    onclick="cancelEditing()">Cancel</button>
+
+                            <button type="submit" class="save-btn">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </section>
+
+
+            <!-- RIGHT: EQUIPMENT REVIEW -->
+            <aside class="review-panel">
+
+                <h3>Equipment Review</h3>
+
+                <img id="reviewImage" src="images/table.jpg"
+                     alt="Equipment image" class="review-image">
+
+                <h2 id="reviewName">Round Banquet Table</h2>
+
+                <p class="review-price">
+                    ₱<span id="reviewPrice">150.00</span> / day
+                </p>
+
+                <div class="review-stats">
+                    <div>
+                        <span>Stock</span>
+                        <strong id="reviewStock">15 available</strong>
+                    </div>
+
+                    <div>
+                        <span>Rental Price</span>
+                        <strong id="reviewPriceSmall">₱150.00 / day</strong>
+                    </div>
+
+                    <div>
+                        <span>Status</span>
+                        <strong id="reviewStatus" class="status-available">
+                            Available
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="review-description">
+                    <h4>Description</h4>
+                    <p id="reviewDescription">
+                        6ft round table, good for events and parties.
+                    </p>
+                </div>
+
+                <div class="help-box">
+                    <h4>Need Help?</h4>
+                    <p>
+                        If you have any questions or need to make changes
+                        to your reservation, feel free to contact us.
+                    </p>
+
+                    <div class="help-contact">
+                        <span>+63 912 345 6789</span>
+                        <span>support@rentalhub.com</span>
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="adminequipment.js"></script>
+
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-content">
+        <div class="logout-icon">⇥</div>
+
+        <h2>Log Out?</h2>
+        <p>Are you sure you want to log out of your RentalHub admin account?</p>
+
+        <div class="logout-buttons">
+            <button class="cancel-logout" onclick="closeLogout()">Cancel</button>
+            <button class="confirm-logout" onclick="confirmLogout()">Yes, Log Out</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

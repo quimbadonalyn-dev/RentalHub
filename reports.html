@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - RentalHub</title>
+
+    <link rel="stylesheet" href="reports.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <img src="logo.png" alt="cit_g1">
+        <div>
+            <h2>Rental<span>Hub</span></h2>
+            <small>Rent. Plan. Celebrate</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="admindashboard.html">⌂ Dashboard</a>
+        <a href="bookings.html">▣ Bookings</a>
+        <a href="adminequipment.html">◇ Equipment</a>
+        <a href="customers.html">♙ Customers</a>
+        <a href="reports.html" class="active">▥ Reports</a>
+    </nav>
+
+    <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥</a>
+</div>
+
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>▥ Reports</h2>
+            <p>View insights and analytics for your business.</p>
+        </div>
+
+        <div class="admin-profile">
+            <span>🔔</span>
+            <div class="profile-circle">👤</div>
+            <strong>Admin</strong>
+            <span>⌄</span>
+        </div>
+    </header>
+
+    <section class="summary-cards">
+
+        <div class="summary-card">
+            <div class="card-icon blue">▣</div>
+            <div>
+                <h4>Total Bookings</h4>
+                <h2>124</h2>
+                <span class="growth">12%</span>
+                <small>vs. last month</small>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon green">₱</div>
+            <div>
+                <h4>Total Revenue</h4>
+                <h2>₱28,450</h2>
+                <span class="growth">18%</span>
+                <small>vs. last month</small>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon purple">◇</div>
+            <div>
+                <h4>Total Equipment Rented</h4>
+                <h2>36</h2>
+                <span class="growth">10%</span>
+                <small>vs. last month</small>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon orange">♙</div>
+            <div>
+                <h4>Active Customers</h4>
+                <h2>110</h2>
+                <span class="growth">15%</span>
+                <small>vs. last month</small>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="charts-section">
+
+        <div class="chart-box">
+            <h4>Booking Overview</h4>
+            <small>Total bookings for the last 7 days</small>
+            <canvas id="bookingChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h4>Equipment Category</h4>
+            
+            <canvas id="equipmentChart"></canvas>
+
+            
+
+            <div class="chart-legend">
+                <p>🔵 Tables <span>45 (29%)</span></p>
+                <p>🟢 Chairs <span>70 (50%)</span></p>
+                <p>🟠 Tents <span>18 (12%)</span></p>
+                <p>🟣 Others <span>15 (9%)</span></p>
+            </div>
+            
+        </div>
+
+        <div class="chart-box payment-box">
+            <h4>Payment Overview</h4>
+            <canvas id="paymentChart"></canvas>
+
+            <div class="payment-legend">
+                <p>🟢 Paid <span>82%</span></p>
+                <p>🟡 Pending <span>15%</span></p>
+                <p>🔴 Refunded <span>3%</span></p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="recent-bookings">
+
+        <h3>▣ Recent Bookings</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Reference No.</th>
+                        <th>Customer</th>
+                        <th>Equipment</th>
+                        <th>Rental Period</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable">
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="reports.js"></script>
+
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-content">
+        <div class="logout-icon">⇥ LogOut</div>
+
+        <h2>Log Out?</h2>
+        <p>Are you sure you want to log out of your RentalHub admin account?</p>
+
+        <div class="logout-buttons">
+            <button class="cancel-logout" onclick="closeLogout()">Cancel</button>
+            <button class="confirm-logout" onclick="confirmLogout()">Yes, Log Out</button>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>

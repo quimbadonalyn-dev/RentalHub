@@ -1,0 +1,301 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #dcefff, #f4faff, #d9edff);
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 35px 4%;
+    gap: 35px;
+}
+
+
+.left-section {
+    width: 45%;
+    padding: 25px 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 135px;
+    height: 135px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 30px;
+    color: #172c79;
+    font-weight: 700;
+}
+
+.logo h1 span {
+    color: #0789ed;
+}
+
+.logo p {
+    color: #172c79;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.welcome {
+    margin-top: 75px;
+    margin-left: 30px;
+}
+
+.welcome h2 {
+    color: #0789ed;
+    font-size: 29px;
+    line-height: 1.25;
+}
+
+.welcome p {
+    color: #a3afbd;
+    font-size: 15px;
+    margin-top: 12px;
+    max-width: 350px;
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.feature {
+    width: 120px;
+}
+
+.feature-icon {
+    background: #c3e0ff;
+    color: #0789ed;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    margin: auto;
+}
+
+.feature p {
+    margin-top: 12px;
+    color: #17202b;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+
+.right-section {
+    width: 55%;
+    display: flex;
+    justify-content: center;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 780px;
+    padding: 35px 38px 55px;
+    text-align: center;
+}
+
+.login-box h2 {
+    color: #0789ed;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    color: #0789ed;
+    font-size: 16px;
+    margin-bottom: 42px;
+}
+
+.input-box {
+    width: 100%;
+    height: 95px;
+    border: 1px solid #dddddd;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 0 30px;
+    text-align: left;
+}
+
+.input-box span {
+    color: #aab0b6;
+    font-size: 27px;
+    margin-right: 55px;
+}
+
+.input-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    color: #333;
+}
+
+.input-box input::placeholder {
+    color: #b0b0b0;
+    font-weight: 600;
+}
+
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+    color: #aaaaaa;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.login-options input {
+    width: 22px;
+    height: 22px;
+    accent-color: #2725e9;
+}
+
+.login-options a {
+    color: #aaaaaa;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    color: #0789ed;
+}
+
+
+.login-button {
+    width: 100%;
+    height: 80px;
+    background: #0789ed;
+    border: none;
+    color: white;
+    font-size: 25px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #0878d1;
+}
+
+.create-button {
+    width: 100%;
+    height: 80px;
+    background: white;
+    border: 1px solid #0789ed;
+    color: #0789ed;
+    font-size: 23px;
+    font-weight: 600;
+    margin-top: 45px;
+    cursor: pointer;
+}
+
+.create-button:hover {
+    background: #edf7ff;
+}
+
+#loginMessage {
+    color: #e53935;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+@media (max-width: 900px) {
+
+    .login-page {
+        flex-direction: column;
+        padding: 25px 15px;
+    }
+
+    .left-section,
+    .right-section {
+        width: 100%;
+    }
+
+    .welcome {
+        margin-top: 35px;
+    }
+
+    .login-box {
+        padding: 30px 20px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .logo img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .logo h1 {
+        font-size: 24px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .features {
+        gap: 5px;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .input-box {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .input-box span {
+        margin-right: 20px;
+    }
+
+    .login-options {
+        font-size: 12px;
+    }
+
+    .login-button,
+    .create-button {
+        height: 65px;
+        font-size: 19px;
+    }
+
+}

@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentalHub | Bookings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="bookings.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="logo.png" alt="cit_g1">
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <nav class="side-menu">
+            <a href="admindashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="bookings.html" class="active">▣ <span>Bookings</span></a>
+            <a href="adminequipment.html">⬡ <span>Equipment</span></a>
+            <a href="admincustomers.html">♙ <span>Customers</span></a>
+            <a href="reports.html">▥ <span>Reports</span></a>
+        </nav>
+
+        <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥</a>
+        </a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h1>Bookings</h1>
+                <p>Manage and monitor all customer reservations.</p>
+            </div>
+
+            <div class="admin-info">
+                <span class="notification">♧</span>
+                <div class="admin-avatar">A</div>
+                <span>Admin</span>
+                <span>⌄</span>
+            </div>
+        </header>
+
+        <section class="booking-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▣</div>
+                <div>
+                    <p>Total Bookings</p>
+                    <h2 id="totalBookings">24</h2>
+                    <small>All reservations</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedBookings">0</h2>
+                    <small>Successfully completed</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingBookings">0</h2>
+                    <small>Awaiting confirmation</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">✕</div>
+                <div>
+                    <p>Cancelled</p>
+                    <h2 id="cancelledBookings">0</h2>
+                    <small>Cancelled reservations</small>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="filter-section">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="searchInput"
+                    placeholder="Search by customer name, booking number or equipment...">
+            </div>
+
+            <input type="date" id="startDate" class="filter-control" aria-label="Start date">
+            <input type="date" id="endDate" class="filter-control" aria-label="End date">
+
+            <select id="statusFilter" class="filter-control">
+                <option value="all">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <select id="paymentFilter" class="filter-control">
+                <option value="all">All Payments</option>
+                <option value="GCash">GCash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+            </select>
+
+            <button class="reset-btn" onclick="resetFilters()">⟳ Reset</button>
+
+        </section>
+
+        <section class="table-section">
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>Booking No.</th>
+                            <th>Customer</th>
+                            <th>Equipment</th>
+                            <th>Date & Time</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Payment Method</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingsTable"></tbody>
+
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <p id="resultCount">Showing 0 bookings</p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<div class="modal" id="bookingModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Booking Details</h2>
+            <button onclick="closeModal()" class="close-btn">×</button>
+        </div>
+
+        <div id="bookingDetails"></div>
+
+        <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+<script src="bookings.js"></script>
+
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-content">
+        <div class="logout-icon">⇥</div>
+
+        <h2>Log Out?</h2>
+        <p>Are you sure you want to log out of your RentalHub admin account?</p>
+
+        <div class="logout-buttons">
+            <button class="cancel-logout" onclick="closeLogout()">Cancel</button>
+            <button class="confirm-logout" onclick="confirmLogout()">Yes, Log Out</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

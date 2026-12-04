@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - RentalHub</title>
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="equipment.html">Equipment</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="login.html" class="login-btn">Log In</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </nav>
+    </header>
+
+    <section class="contact-banner">
+
+        <div class="banner-text">
+            <h4>💬 CONTACT US</h4>
+
+            <h1>We're Here to Help</h1>
+
+            <p>Have questions, special requests, or need assistance?</p>
+
+            <p>Get in touch with our team — we're happy to help you plan your next event!</p>
+        </div>
+
+        <div class="banner-image">
+            <img src="ph.png" alt="cit_g1">
+        </div>
+
+    </section>
+
+    <main class="contact-container">
+
+        <!-- Contact Information -->
+        <section class="contact-info">
+
+            <div class="info-heading">
+                <h3>📌 Contact Information</h3>
+
+                <p>You can reach us through the following channels:</p>
+            </div>
+
+            <div class="info-details">
+
+                <div>
+                    <h3>📞 Phone</h3>
+
+                    <p>+63 912 345 6789</p>
+                    <p>Mon – Sun, 8:00 AM – 8:00 PM</p>
+                </div>
+
+                <div>
+                    <h3>✉️ Email</h3>
+
+                    <p>hello@rentalhub.com</p>
+                    <p>We'll reply within 24 hours</p>
+                </div>
+
+            </div>
+            
+            <div class="map">
+                <img src="location.png" alt="cit_g1">
+            </div>
+
+        </section>
+
+        <section class="message-form">
+
+            <h3>📝 Send Us a Message</h3>
+
+            <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+
+
+            <form id="contactForm">
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Full Name *"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address *"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject"
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Message *"
+                    required
+                ></textarea>
+
+                <button type="submit">📩 Send Message</button>
+
+            </form>
+
+            <p id="formMessage"></p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+    <div class="footer-content">
+
+        <p>© 2026 RENTALHUB. All Rights Reserved.</p>
+
+        <div class="social-icons">
+
+            <a href="https://www.facebook.com/YOUR_PAGE"
+               target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="https://www.instagram.com/YOUR_PAGE"
+               target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+        </div>
+
+    <script src="contact.js"></script>
+
+</body>
+</html>

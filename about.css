@@ -1,0 +1,434 @@
+* {
+    font-family: 'Poppins', sans-serif;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #191d68;
+    background-color: white;
+}
+
+header {
+    background-color: #191b69;
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 3%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    color: white;
+    font-size: 22px;
+}
+
+.logo h2 span {
+    color: #1685e8;
+}
+
+.logo small {
+    color: #d7d7d7;
+    font-size: 10px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav a:nth-child(2),
+nav a.active {
+    color: blue;
+}
+
+nav a.active {
+    text-decoration: underline;
+}
+
+nav .login-btn {
+    background-color: white;
+    color: #1685e8;
+    padding: 3px 13px;
+    font-size: 14px;
+}
+
+nav .register-btn {
+    background-color: #79e89a;
+    color: #155b2b;
+    padding: 3px 12px;
+    font-size: 14px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* About Section */
+.about-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 0 25px;
+}
+
+.about-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.about-heading h1 {
+    font-size: 25px;
+}
+
+.about-heading p {
+    font-size: 15px;
+}
+
+/* About Content */
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 15px;
+}
+
+.about-text {
+    flex: 2;
+}
+
+.about-text p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.mission {
+    background-color: #bfdafa;
+    min-height: 117px;
+    display: flex;
+    align-items: center;
+    padding: 15px 50px;
+    margin-bottom: 20px;
+}
+
+.mission-icon {
+    width: 140px;
+    font-size: 65px;
+    border-right: 1px solid #779de5;
+}
+
+.mission-text {
+    padding-left: 65px;
+    max-width: 650px;
+}
+
+.mission-text h2 {
+    font-size: 22px;
+}
+
+.mission-text p {
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin: 20px 7px;
+}
+
+.feature-box {
+    background-color: #bfdafa;
+    width: 260px;
+    min-height: 155px;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.feature-box h3 {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.feature-box p {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.vision {
+    background-color: #bfdafa;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 10px 10%;
+}
+
+.vision-line {
+    height: 65px;
+    border-left: 1px solid #779de5;
+    margin-right: 120px;
+}
+
+.vision-text h2 {
+    font-size: 21px;
+}
+
+.vision-text p {
+    font-size: 12px;
+    max-width: 350px;
+}
+
+footer {
+    background-color: #191b69;
+    height: 125px;
+    margin-top: 0;
+}
+
+@media screen and (max-width: 768px) {
+
+    header {
+        min-height: 90px;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .menu-btn {
+        display: block;
+        background: none;
+        color: white;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+        padding: 20px 0;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .about-section {
+        padding: 30px 20px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .mission {
+        padding: 20px;
+    }
+
+    .mission-icon {
+        width: 65px;
+        font-size: 40px;
+    }
+
+    .mission-text {
+        padding-left: 20px;
+    }
+
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-box {
+        width: 100%;
+    }
+
+    .vision {
+        padding: 15px 20px;
+    }
+
+    .vision-line {
+        margin-right: 25px;
+    }
+}
+
+.footer {
+    background: #191d68;
+    color: white;
+    padding: 40px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-content p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: #078cf5;
+    transform: scale(1.2);
+}
+
+.admin-login {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.admin-login:hover {
+    background: white;
+    color: #191d68;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* EQUIPMENT PAGE */
+.equipment-layout {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - 130px);
+}
+
+.sidebar {
+    background: #c3ddf9;
+    width: 26%;
+    padding: 60px 4%;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    margin-bottom: 40px;
+}
+
+.category {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 38px;
+}
+
+.category:hover,
+.category.active {
+    color: #2424dc;
+}
+
+.equipment-products {
+    flex: 1;
+    padding: 55px 3%;
+    min-width: 0;
+}
+
+.equipment-products .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 65px 55px;
+}
+
+.equipment-products .product-card {
+    min-height: 190px;
+}
+
+.equipment-products .product-card img {
+    height: 120px;
+}
+
+@media (max-width: 950px) {
+
+    .navbar nav {
+        gap: 20px;
+    }
+
+    .navbar nav a {
+        font-size: 14px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .equipment-products .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}

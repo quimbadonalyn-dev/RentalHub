@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - RentalHub</title>
+
+    <!-- Poppins Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="cit_g1">
+        <div>
+            <h2>Rental<span>Hub</span></h2>
+            <small>Rent. Plan. Celebrate</small>
+        </div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="login-btn">Log In</a>
+        <a href="register.html" class="register-btn active">Register</a>
+    </nav>
+</header>
+
+<main class="register-page">
+
+    <div class="register-container">
+
+        <div class="register-welcome">
+            <h1>Create Your Account</h1>
+            <p>Join RentalHub and make your event planning easier!</p>
+
+            <div class="welcome-image">
+                <img src="images/event.jpg" alt="Event Celebration">
+            </div>
+
+            <h3>Everything you need for your special event.</h3>
+            <p>Discover quality equipment and enjoy a simple, convenient rental experience.</p>
+        </div>
+
+        <div class="register-form-container">
+
+            <div class="form-heading">
+                <h2>Get Started</h2>
+                <p>Please fill in your information to create an account.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="contact" placeholder="Enter your contact number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">
+                        I agree to the Terms and Conditions and Privacy Policy.
+                    </label>
+                </div>
+
+                <button type="submit" class="create-account-btn">
+                    Create Account
+                </button>
+
+                <p class="login-link">
+                    Already have an account?
+                    <a href="login.html">Log In</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="register.js"></script>
+</body>
+</html>

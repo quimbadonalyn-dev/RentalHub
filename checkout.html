@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - RentalHub</title>
+
+    <link rel="stylesheet" href="equipment.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="checkout-page">
+
+    <header class="checkout-header">
+
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="checkout-search">
+            <input type="text" placeholder="Search for equipment...">
+            <span>⌕</span>
+        </div>
+
+        <nav>
+            <a href="customer.html">Home</a>
+            <a href="equipment.html">Products</a>
+            <a href="mybooking.html">My bookings</a>
+        </nav>
+
+        <div class="checkout-icons">
+            <span>🔔</span>
+            <span>👤</span>
+        </div>
+
+    </header>
+
+    <main class="checkout-container">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <a href="customer-dashboard.html">⌂ Home</a>
+            <span>›</span>
+            <a href="equipment.html">Equipment</a>
+            <span>›</span>
+            <a href="booking.html">Reservation</a>
+            <span>›</span>
+            <span>Checkout</span>
+        </div>
+
+        <div class="checkout-steps">
+
+            <div class="step completed">
+                <span>✓</span>
+                <div>
+                    <strong>Reservation</strong>
+                    <small>Select Equipment</small>
+                </div>
+            </div>
+
+            <div class="step active">
+                <span>2</span>
+                <div>
+                    <strong>Checkout</strong>
+                    <small>Your Information</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>3</span>
+                <div>
+                    <strong>Payment</strong>
+                    <small>Make Payment</small>
+                </div>
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                <div>
+                    <strong>Confirmation</strong>
+                    <small>Reservation complete</small>
+                </div>
+            </div>
+
+        </div>
+>
+        <div class="checkout-layout">
+
+            <!-- CUSTOMER INFORMATION -->
+            <section class="customer-information">
+
+                <h2>♙ Customer Information</h2>
+
+                <p class="form-description">
+                    Please provide your details so we can process your reservation.
+                </p>
+
+                <form id="checkoutForm">
+
+                    <div class="checkout-form-grid">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span>*</span></label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Juan Dela Cruz"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number <span>*</span></label>
+                            <input
+                                type="tel"
+                                id="contactNumber"
+                                placeholder="09XX XXX XXXX"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="emailAddress">Email Address <span>*</span></label>
+                            <input
+                                type="email"
+                                id="emailAddress"
+                                placeholder="juandelacruz@gmail.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventType">Event Type <span>*</span></label>
+
+                            <select id="eventType" required>
+                                <option value="">Select event type</option>
+                                <option>Birthday</option>
+                                <option>Wedding</option>
+                                <option>Anniversary</option>
+                                <option>Graduation</option>
+                                <option>School Event</option>
+                                <option>Corporate Event</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDate">Event Date <span>*</span></label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="eventAddress">Event Address <span>*</span></label>
+
+                            <input
+                                type="text"
+                                id="eventAddress"
+                                placeholder="House No., Street, Barangay, City, Province"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="delivery-method">
+
+                        <label>Delivery Method <span>*</span></label>
+
+                        <div class="delivery-options">
+
+                            <label class="delivery-option">
+                                <input
+                                    type="radio"
+                                    name="deliveryMethod"
+                                    value="delivery"
+                                    checked
+                                >
+
+                                <span>
+                                    <strong>Delivery (₱100)</strong>
+                                    <small>We will deliver the equipment to your event location.</small>
+                                </span>
+                            </label>
+
+                            <label class="delivery-option">
+                                <input
+                                    type="radio"
+                                    name="deliveryMethod"
+                                    value="pickup"
+                                >
+
+                                <span>
+                                    <strong>Customer Pickup</strong>
+                                    <small>You will pick up the equipment at our store location.</small>
+                                </span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <aside class="checkout-summary">
+
+                <h2>▤ Booking Summary</h2>
+
+                <div id="checkoutProducts"></div>
+
+                <div class="checkout-date-details">
+
+                    <div>
+                        <span>▦ Rental Date</span>
+                        <strong id="summaryRentalDate">-</strong>
+                    </div>
+
+                    <div>
+                        <span>▦ Return Date</span>
+                        <strong id="summaryReturnDate">-</strong>
+                    </div>
+
+                    <div>
+                        <span>◷ Duration</span>
+                        <strong id="summaryDuration">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="checkout-summary-divider"></div>
+
+                <div class="checkout-price-row">
+                    <span>Subtotal</span>
+                    <span id="checkoutSubtotal">₱0</span>
+                </div>
+
+                <div class="checkout-price-row">
+                    <span>Delivery Fee</span>
+                    <span id="checkoutDeliveryFee">₱100</span>
+                </div>
+
+                <div class="checkout-price-row checkout-grand-total">
+                    <strong>Total</strong>
+                    <strong id="checkoutGrandTotal">₱100</strong>
+                </div>
+
+                <button
+                    type="submit"
+                    form="checkoutForm"
+                    class="payment-button"
+                >
+                    → &nbsp; Proceed to Payment
+                </button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="checkout-footer">
+
+        <div class="footer-logo">
+            <img src="logo.png" alt="cit_g1">
+
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="#">Terms & Condition</a>
+            <a href="#">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <p>2026 RentalHub. All rights reserved.</p>
+
+    </footer>
+
+
+    <script src="checkout.js"></script>
+
+</body>
+</html>

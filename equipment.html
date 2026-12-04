@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment - RentalHub</title>
+    <link rel="stylesheet" href="equipment.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="cit_g1">
+            <div>
+                <h2>Rental<span>Hub</span></h2>
+                <small>Rent. Plan. Celebrate</small>
+            </div>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="equipment.html" class="active">Equipment</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" class="login-btn">Log In</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </nav>
+    </header>
+
+    <main class="equipment-layout">
+        <aside class="sidebar">
+            <h2>Categories</h2>
+
+            <button class="category active" onclick="filterProducts('all', this)">All</button>
+            <button class="category" onclick="filterProducts('tables', this)">Tables</button>
+            <button class="category" onclick="filterProducts('chairs', this)">Chairs</button>
+            <button class="category" onclick="filterProducts('tents', this)">Tents</button>
+            <button class="category" onclick="filterProducts('speakers', this)">Speakers</button>
+            <button class="category" onclick="filterProducts('lights', this)">Led Lights</button>
+            <button class="category" onclick="filterProducts('decorations', this)">Decorations</button>
+        </aside>
+
+        <section class="equipment-products">
+            <div class="product-grid">
+
+                <div class="product-card" data-category="tables">
+                    <img src="table.png" alt="Round Banquet Table">
+                    <h4>Round Banquet Table</h4>
+                    <p>₱150 / day</p>
+                    <small>⭐ 4.8 (24)</small>
+                    <button class="book-button" onclick="openBooking('table')">Book Now</button>
+                </div>
+
+                <div class="product-card" data-category="chairs">
+                    <img src="chair.png" alt="Plastic Chair">
+                    <h4>Plastic Chair</h4>
+                    <p>₱10 / day</p>
+                    <small>⭐ 4.7 (32)</small>
+                    <button class="book-button" onclick="openBooking('chair')">Book Now</button>
+                </div>
+
+                <div class="product-card" data-category="tents">
+                    <img src="tent.png" alt="Event Tent">
+                    <h4>Event Tent</h4>
+                    <p>₱350 / day</p>
+                    <small>⭐ 4.9 (18)</small>
+                    <button class="book-button" onclick="openBooking('tent')">Book Now</button>
+                </div>
+
+                <div class="product-card" data-category="speakers">
+                    <img src="speaker.png" alt="Public Address System">
+                    <h4>Public Address System</h4>
+                    <p>₱1,500 / day</p>
+                    <small>⭐ 4.8 (21)</small>
+                    <button class="book-button" onclick="openBooking('speaker')">Book Now</button>
+                </div>
+
+                <div class="product-card" data-category="lights">
+                    <img src="led.png" alt="LED Light">
+                    <h4>LED Light</h4>
+                    <p>₱2,500 / day</p>
+                    <small>⭐ 4.5 (19)</small>
+                    <button class="book-button" onclick="openBooking('light')">Book Now</button>
+                </div>
+
+                <div class="product-card" data-category="decorations">
+                    <img src="decoration.png" alt="Blue Tulle Background">
+                    <h4>Blue Tulle Background</h4>
+                    <p>₱1,800 / day</p>
+                    <small>⭐ 4.9 (21)</small>
+                    <button class="book-button" onclick="openBooking('decoration')">Book Now</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <div class="modal" id="bookingModal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" onclick="closeBooking()">×</button>
+
+            <h2>Equipment Booking</h2>
+            <p class="modal-subtitle">Choose the equipment and quantity you need.</p>
+
+            <div id="bookingItems"></div>
+
+            <div class="booking-total">
+                <p>Estimated Total per Day</p>
+                <h2 id="bookingTotal">₱0.00</h2>
+            </div>
+
+            <div class="address-field">
+                <label for="deliveryAddress">Delivery Address</label>
+                <textarea id="deliveryAddress"
+                    placeholder="Enter your complete delivery address"
+                    rows="3"></textarea>
+            </div>
+
+            <p id="modalMessage"></p>
+
+            <div class="modal-buttons">
+                <button class="cancel-button" onclick="closeBooking()">Cancel</button>
+                <button class="proceed-button" onclick="proceedToReservation()">
+                    Proceed to Reservation
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+
+    <div class="footer-content">
+
+        <p>© 2026 RENTALHUB. All Rights Reserved.</p>
+
+        <div class="social-icons">
+
+            <a href="https://www.facebook.com/YOUR_PAGE"
+               target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="https://www.instagram.com/YOUR_PAGE"
+               target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+        </div>
+
+
+    <script src="equipment.js"></script>
+</body>
+</html>
