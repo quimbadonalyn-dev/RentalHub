@@ -44,3 +44,11 @@ function filterProducts(category, button) {
     });
 
 }
+
+function toggleMenu() {
+
+    let nav = document.getElementById("navMenu");
+
+    nav.classList.toggle("active");
+
+}
