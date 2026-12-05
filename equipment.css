@@ -3004,23 +3004,7 @@ nav .register-btn {
     gap: 25px;
     color: white;
 }
-.back-home {
-    color: white;
-    font-size: 28px;
-    text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
-}
 
-.back-home:hover {
-    color: #1685e8;
-}
-.my-bookings-header .logo,
-.my-bookings-footer .footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
 
 .my-bookings-header .logo img,
 .my-bookings-footer .footer-logo img {
