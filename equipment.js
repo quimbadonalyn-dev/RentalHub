@@ -1,13 +1,4 @@
 
-/* =================================
-   RENTALHUB JAVASCRIPT
-================================= */
-
-
-// =================================
-// SEARCH EQUIPMENT
-// =================================
-
 function searchEquipment() {
 
     let equipment = document.getElementById("equipmentSearch").value;
@@ -25,10 +16,6 @@ function searchEquipment() {
     }
 }
 
-
-// =================================
-// FILTER PRODUCTS
-// =================================
 
 function filterProducts(category, button) {
 
@@ -57,11 +44,6 @@ function filterProducts(category, button) {
     });
 
 }
-
-
-// =================================
-// EQUIPMENT LIST
-// =================================
 
 const equipmentList = {
 
@@ -109,17 +91,8 @@ const equipmentList = {
 
 };
 
-
-// =================================
-// SELECTED PRODUCT
-// =================================
-
 let selectedProduct = "";
 
-
-// =================================
-// OPEN BOOKING MODAL
-// =================================
 
 function openBooking(productId) {
 
@@ -161,11 +134,6 @@ function openBooking(productId) {
 
 }
 
-
-// =================================
-// CALCULATE BOOKING TOTAL
-// =================================
-
 function calculateBookingTotal() {
 
     let product = equipmentList[selectedProduct];
@@ -185,20 +153,12 @@ function calculateBookingTotal() {
 }
 
 
-// =================================
-// CLOSE BOOKING MODAL
-// =================================
-
 function closeBooking() {
 
     document.getElementById("bookingModal").style.display = "none";
 
 }
 
-
-// =================================
-// PROCEED TO RESERVATION
-// =================================
 
 function proceedToReservation() {
 
