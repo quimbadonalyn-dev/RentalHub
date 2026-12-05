@@ -3767,3 +3767,51 @@ nav .register-btn {
 }
 
 
+@media screen and (max-width: 650px) {
+
+    header {
+        position: relative;
+        min-height: 85px;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-btn {
+        display: block !important;
+        font-size: 30px;
+        color: white;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+    }
+
+    header nav#navMenu {
+        display: none !important;
+    }
+
+    header nav#navMenu.active {
+        display: flex !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 15px;
+        background: #191b69;
+        z-index: 9999;
+    }
+
+    header nav#navMenu.active a {
+        display: block;
+        color: white;
+        font-size: 16px;
+    }
+
+}
+
+
