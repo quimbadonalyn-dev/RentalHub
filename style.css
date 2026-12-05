@@ -117,7 +117,6 @@ nav .register-btn {
     margin-bottom: 28px;
 }
 
-/* SEARCH BOX */
 .search-box {
     background: white;
     border-radius: 20px;
@@ -526,20 +525,32 @@ html, body {
     overflow-x: hidden;
 }
 
-@media (max-width: 650px) {
+
+/* =====================================
+   MOBILE RESPONSIVE ONLY
+   DESKTOP DESIGN REMAINS UNCHANGED
+===================================== */
+
+@media screen and (max-width: 650px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
 
     /* HEADER */
-    .navbar {
+    header {
         width: 100%;
         min-height: 85px;
         padding: 10px 15px;
-        position: relative;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        position: relative;
     }
 
     .logo {
+        flex-shrink: 0;
         gap: 8px;
     }
 
@@ -556,45 +567,45 @@ html, body {
         font-size: 9px;
     }
 
-    /* HAMBURGER BUTTON */
+    /* HAMBURGER */
     .menu-btn {
-        display: block;
+        display: block !important;
+        margin-left: auto;
+        font-size: 30px;
+        color: white;
         background: none;
         border: none;
-        color: white;
-        font-size: 28px;
         cursor: pointer;
     }
 
-    /* MOBILE NAVIGATION */
-    .navbar nav {
-        display: none;
+    /* NAVIGATION */
+    header nav#navMenu {
+        display: none !important;
+    }
+
+    header nav#navMenu.active {
+        display: flex !important;
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
-        background: #191b69;
         flex-direction: column;
         align-items: center;
-        gap: 20px;
+        background: #191b69;
         padding: 25px 15px;
-        z-index: 1000;
+        gap: 20px;
+        z-index: 9999;
     }
 
-    .navbar nav.active {
-        display: flex;
-    }
-
-    .navbar nav a {
+    header nav#navMenu a {
         font-size: 16px;
     }
 
-    /* HERO SECTION */
+    /* HERO */
     .hero {
         width: 100%;
         min-height: auto;
-        padding: 45px 20px;
-        background-position: center;
+        padding: 40px 20px;
     }
 
     .hero-content {
@@ -611,39 +622,35 @@ html, body {
         line-height: 1.6;
     }
 
-    /* SEARCH FORM */
+    /* SEARCH */
     .search-box {
         width: 100%;
-        max-width: 100%;
         flex-direction: column;
         align-items: stretch;
-        padding: 15px;
         gap: 12px;
-        border-radius: 12px;
+        padding: 15px;
     }
 
     .search-field {
         width: 100%;
         border-right: none;
         border-bottom: 1px solid #ddd;
-        padding: 10px 5px;
     }
 
     .search-field input {
         width: 100%;
-        font-size: 14px;
     }
 
     .search-box button {
         width: 100%;
-        padding: 14px;
     }
-    
+
+    /* FEATURES */
     .features {
         width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 20px 12px;
-        gap: 20px 10px;
+        gap: 18px 10px;
     }
 
     .feature {
@@ -651,21 +658,7 @@ html, body {
         gap: 8px;
     }
 
-    .feature span {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-    }
-
-    .feature h4 {
-        font-size: 10px;
-    }
-
-    .feature p {
-        font-size: 9px;
-    }
-
-    /* POPULAR PRODUCTS */
+    /* POPULAR EQUIPMENT */
     .popular {
         width: 100%;
         padding: 25px 15px;
@@ -674,16 +667,6 @@ html, body {
     .popular .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
-    }
-
-    .product-card {
-        min-width: 0;
-        padding: 12px;
-    }
-
-    .product-card img {
-        width: 100%;
-        height: 100px;
     }
 
     /* FOOTER */
@@ -695,11 +678,7 @@ html, body {
     .footer-content {
         flex-direction: column;
         text-align: center;
-        gap: 18px;
-    }
-
-    .footer-content p {
-        font-size: 11px;
+        gap: 15px;
     }
 
 }
