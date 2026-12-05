@@ -78,10 +78,12 @@ nav a.active {
 
 nav .login-btn {
     background-color: white;
-    color: #1685e8;
+    color: #191b69 !important;
     padding: 5px 13px;
     font-size: 13px;
+    font-weight: 600;
 }
+
 
 nav .register-btn {
     background-color: #79e89a;
