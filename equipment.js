@@ -238,3 +238,12 @@ function toggleMenu() {
     menu.classList.toggle("show");
 
 }
+
+
+function toggleMenu() {
+    const nav = document.getElementById("navMenu");
+
+    if (nav) {
+        nav.classList.toggle("active");
+    }
+}
