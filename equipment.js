@@ -1,4 +1,13 @@
 
+/* =================================
+   RENTALHUB JAVASCRIPT
+================================= */
+
+
+// =================================
+// SEARCH EQUIPMENT
+// =================================
+
 function searchEquipment() {
 
     let equipment = document.getElementById("equipmentSearch").value;
@@ -16,6 +25,11 @@ function searchEquipment() {
     }
 }
 
+
+// =================================
+// FILTER PRODUCTS
+// =================================
+
 function filterProducts(category, button) {
 
     let products = document.querySelectorAll(".product-card");
@@ -29,7 +43,8 @@ function filterProducts(category, button) {
 
     products.forEach(function(product) {
 
-        if (category === "all" || product.dataset.category === category) {
+        if (category === "all" ||
+            product.dataset.category === category) {
 
             product.style.display = "block";
 
@@ -43,6 +58,10 @@ function filterProducts(category, button) {
 
 }
 
+
+// =================================
+// EQUIPMENT LIST
+// =================================
 
 const equipmentList = {
 
@@ -91,7 +110,16 @@ const equipmentList = {
 };
 
 
+// =================================
+// SELECTED PRODUCT
+// =================================
+
 let selectedProduct = "";
+
+
+// =================================
+// OPEN BOOKING MODAL
+// =================================
 
 function openBooking(productId) {
 
@@ -100,8 +128,10 @@ function openBooking(productId) {
     let product = equipmentList[productId];
 
     if (!product) {
+
         alert("Product not found.");
         return;
+
     }
 
     document.getElementById("bookingModal").style.display = "flex";
@@ -131,6 +161,11 @@ function openBooking(productId) {
 
 }
 
+
+// =================================
+// CALCULATE BOOKING TOTAL
+// =================================
+
 function calculateBookingTotal() {
 
     let product = equipmentList[selectedProduct];
@@ -149,12 +184,21 @@ function calculateBookingTotal() {
 
 }
 
+
+// =================================
+// CLOSE BOOKING MODAL
+// =================================
+
 function closeBooking() {
 
     document.getElementById("bookingModal").style.display = "none";
 
 }
 
+
+// =================================
+// PROCEED TO RESERVATION
+// =================================
 
 function proceedToReservation() {
 
@@ -231,19 +275,15 @@ function proceedToReservation() {
 
 }
 
+
 function toggleMenu() {
 
     let menu = document.getElementById("navMenu");
 
-    menu.classList.toggle("show");
+    if (menu) {
 
-}
+        menu.classList.toggle("active");
 
-
-function toggleMenu() {
-    const nav = document.getElementById("navMenu");
-
-    if (nav) {
-        nav.classList.toggle("active");
     }
+
 }
