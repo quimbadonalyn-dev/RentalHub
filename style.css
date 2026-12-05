@@ -518,3 +518,188 @@ nav .register-btn {
    
     
 }
+
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 650px) {
+
+    /* HEADER */
+    .navbar {
+        width: 100%;
+        min-height: 85px;
+        padding: 10px 15px;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    .logo small {
+        font-size: 9px;
+    }
+
+    /* HAMBURGER BUTTON */
+    .menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    /* MOBILE NAVIGATION */
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #191b69;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 15px;
+        z-index: 1000;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .navbar nav a {
+        font-size: 16px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        width: 100%;
+        min-height: auto;
+        padding: 45px 20px;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* SEARCH FORM */
+    .search-box {
+        width: 100%;
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    .search-field {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        padding: 10px 5px;
+    }
+
+    .search-field input {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .search-box button {
+        width: 100%;
+        padding: 14px;
+    }
+    
+    .features {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px 12px;
+        gap: 20px 10px;
+    }
+
+    .feature {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .feature span {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .feature h4 {
+        font-size: 10px;
+    }
+
+    .feature p {
+        font-size: 9px;
+    }
+
+    /* POPULAR PRODUCTS */
+    .popular {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .popular .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .product-card {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 100px;
+    }
+
+    /* FOOTER */
+    .footer {
+        width: 100%;
+        padding: 25px 15px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .footer-content p {
+        font-size: 11px;
+    }
+
+}
