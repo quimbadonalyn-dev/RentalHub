@@ -1,4 +1,28 @@
 
+window.toggleSidebar = function () {
+
+    const sidebar = document.getElementById("sidebar");
+    const menuButton = document.querySelector(".menu-toggle");
+
+    if (!sidebar) {
+        console.error("Sidebar not found!");
+        return;
+    }
+
+    sidebar.classList.toggle("menu-open");
+
+    const isOpen = sidebar.classList.contains("menu-open");
+
+    if (menuButton) {
+        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    }
+
+};
+
 let customers = [
     {
         id: "CUST-001025",
@@ -90,6 +114,7 @@ let customers = [
     }
 ];
 
+
 function displayCustomers() {
 
     let table = document.getElementById("customersTable");
@@ -126,8 +151,7 @@ function displayCustomers() {
         let matchesDate = true;
 
         if (dateFilter === "today") {
-            matchesDate =
-                customer.date === formatDate(today);
+            matchesDate = customer.date === formatDate(today);
         }
 
         if (dateFilter === "week") {
@@ -473,9 +497,6 @@ function closeModal() {
     document.getElementById("customerModal").style.display = "none";
 }
 
-displayCustomers();
-
-
 function openLogout() {
     document.getElementById("logoutModal").style.display = "flex";
 }
@@ -488,3 +509,4 @@ function confirmLogout() {
     window.location.href = "admin.html";
 }
 
+displayCustomers();
