@@ -16,6 +16,25 @@ body {
     min-height: 100vh;
 }
 
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 3px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
 /* SIDEBAR */
 
 .sidebar {
@@ -317,7 +336,6 @@ body {
     font-weight: 600;
 }
 
-
 .recent-bookings {
     min-height: 340px;
 }
@@ -352,7 +370,6 @@ td:first-child {
     color: #191b69;
     font-weight: 700;
 }
-
 
 .activities-panel {
     border-radius: 30px;
@@ -484,6 +501,8 @@ footer {
 }
 
 
+/* TABLET RESPONSIVE */
+
 @media (max-width: 1150px) {
     .middle-section {
         grid-template-columns: 1fr;
@@ -494,27 +513,50 @@ footer {
     }
 }
 
+
 @media (max-width: 750px) {
+
     .dashboard {
         flex-direction: column;
     }
 
     .sidebar {
+        position: relative;
         width: 100%;
         min-height: auto;
+        padding: 15px;
     }
 
     .brand {
-        margin-bottom: 20px;
+        margin-bottom: 0;
+        padding-right: 55px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        top: 22px;
+        right: 18px;
+        z-index: 1001;
     }
 
     .sidebar-menu {
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+    }
+
+    .sidebar.menu-open .sidebar-menu {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .sidebar-bottom {
+        display: none;
         margin-top: 15px;
+    }
+
+    .sidebar.menu-open .sidebar-bottom {
+        display: flex;
     }
 
     .main-content {
@@ -532,7 +574,11 @@ footer {
     }
 }
 
+
+/* SMALL MOBILE */
+
 @media (max-width: 480px) {
+
     .stats-grid {
         grid-template-columns: 1fr;
     }
@@ -549,6 +595,9 @@ footer {
         gap: 10px;
     }
 }
+
+
+/* LOGOUT MODAL */
 
 .logout-modal {
     display: none;
