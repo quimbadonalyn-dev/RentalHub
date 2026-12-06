@@ -1,8 +1,6 @@
 
 let equipmentImage = "images/table.jpg";
 
-
-// GET FORM ELEMENTS
 const equipmentForm = document.getElementById("equipmentForm");
 const imageInput = document.getElementById("imageInput");
 
@@ -14,6 +12,33 @@ const stockInput = document.getElementById("equipmentStock");
 
 const availabilityToggle = document.getElementById("availabilityToggle");
 const featuredToggle = document.getElementById("featuredToggle");
+
+function toggleSidebar() {
+    const sidebar = document.querySelector(".sidebar");
+    const menuButton = document.querySelector(".menu-toggle");
+
+    if (!sidebar || !menuButton) return;
+
+    const isOpen = sidebar.classList.toggle("menu-open");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+}
+
+document.querySelectorAll(".side-menu a").forEach(link => {
+    link.addEventListener("click", function() {
+        const sidebar = document.querySelector(".sidebar");
+        const menuButton = document.querySelector(".menu-toggle");
+
+        sidebar.classList.remove("menu-open");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+    });
+});
 
 function updatePreview() {
 
@@ -56,7 +81,6 @@ stockInput.addEventListener("input", updatePreview);
 availabilityToggle.addEventListener("change", updatePreview);
 featuredToggle.addEventListener("change", updatePreview);
 
-
 imageInput.addEventListener("change", function() {
 
     let file = imageInput.files[0];
@@ -81,16 +105,15 @@ imageInput.addEventListener("change", function() {
 
         equipmentImage = event.target.result;
 
-        document.getElementById("reviewImage").src =
-            equipmentImage;
-
-        document.getElementById("thumbnailPreview").src =
-            equipmentImage;
+        document.getElementById("reviewImage").src = equipmentImage;
+        document.getElementById("thumbnailPreview").src = equipmentImage;
     };
 
     reader.readAsDataURL(file);
 });
 
+
+// SAVE EQUIPMENT
 equipmentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -136,6 +159,7 @@ equipmentForm.addEventListener("submit", function(event) {
 });
 
 
+// CANCEL EDITING
 function cancelEditing() {
 
     let confirmCancel = confirm(
@@ -154,10 +178,6 @@ function cancelEditing() {
     }
 }
 
-
-updatePreview();
-
-
 function openLogout() {
     document.getElementById("logoutModal").style.display = "flex";
 }
@@ -170,3 +190,6 @@ function confirmLogout() {
     window.location.href = "admin.html";
 }
 
+
+// INITIAL PREVIEW
+updatePreview();
