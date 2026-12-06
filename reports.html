@@ -180,18 +180,14 @@
 </div>
 
 <script src="reports.js"></script>
-<script src="reports.js"></script>
+    <script>
+    window.toggleSidebar = function() {
+        alert("Hamburger is working!");
 
-<script>
-    function toggleSidebar() {
         const sidebar = document.getElementById("sidebar");
-
-        if (sidebar) {
-            sidebar.classList.toggle("menu-open");
-
-            console.log("Hamburger clicked!");
-        }
-    }
+        sidebar.classList.toggle("menu-open");
+    };
 </script>
+
 </body>
 </html>
