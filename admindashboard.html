@@ -6,12 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentalHub | Admin Dashboard</title>
 
-    <!-- POPPINS FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- CHART JS -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- CSS -->
@@ -22,8 +20,16 @@
 
 <div class="dashboard">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
+        <button class="menu-toggle" type="button"
+                aria-label="Open navigation menu"
+                aria-controls="sidebarNavigation"
+                aria-expanded="false"
+                onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
         <div class="brand">
             <img src="logo.png" alt="RentalHub Logo">
@@ -34,7 +40,7 @@
             </div>
         </div>
 
-        <nav class="sidebar-menu">
+        <nav class="sidebar-menu" id="sidebarNavigation">
 
             <a href="admindashboard.html" class="active">
                 ⌂ <span>Dashboard</span>
@@ -57,8 +63,6 @@
             </a>
 
         </nav>
-
-        <!-- LOG OUT -->
         <div class="sidebar-bottom">
 
             <a href="logout.html" class="logout" onclick="openLogout(); return false;">
@@ -69,11 +73,8 @@
 
     </aside>
 
-
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- TOPBAR -->
         <header class="topbar">
 
             <div>
@@ -96,72 +97,49 @@
         <section class="stats-grid">
 
             <div class="stat-card">
-
                 <div class="stat-icon blue">▣</div>
-
                 <p>Total Bookings</p>
                 <h2 id="totalBookings">24</h2>
-
                 <small class="positive">12%</small>
                 <small class="muted">vs. last week</small>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon green">₱</div>
-
                 <p>Total Revenue</p>
                 <h2 id="totalRevenue">₱28,450</h2>
-
                 <small class="positive">18%</small>
                 <small class="muted">vs. last week</small>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon pink">⬡</div>
-
                 <p>Equipment Rented</p>
                 <h2 id="equipmentRented">156</h2>
-
                 <small class="positive">10%</small>
                 <small class="muted">vs. last week</small>
-
             </div>
 
-
             <div class="stat-card">
-
                 <div class="stat-icon orange">♙</div>
-
                 <p>New Customers</p>
                 <h2 id="newCustomers">12</h2>
-
                 <small class="positive">33%</small>
                 <small class="muted">vs. last week</small>
-
             </div>
 
         </section>
 
 
-        <!-- MIDDLE SECTION -->
         <section class="middle-section">
 
-            <!-- LEFT SIDE -->
             <div class="left-middle">
 
-                <!-- CHARTS -->
+
                 <div class="charts-grid">
 
                     <div class="panel booking-panel">
-
                         <h3>Booking Overview</h3>
-
                         <p class="panel-subtitle">
                             Total bookings for the last 7 days
                         </p>
@@ -169,47 +147,34 @@
                         <div class="line-chart-container">
                             <canvas id="bookingChart"></canvas>
                         </div>
-
                     </div>
 
-
                     <div class="panel equipment-panel">
-
                         <h3>Equipment Category</h3>
 
                         <div class="donut-container">
-
                             <canvas id="equipmentChart"></canvas>
 
                             <div class="donut-center">
                                 <h2 id="totalRentals">156</h2>
                                 <p>Total Rentals</p>
                             </div>
-
                         </div>
 
                         <div class="chart-legend" id="equipmentLegend"></div>
-
                     </div>
 
                 </div>
 
-
-                <!-- RECENT BOOKINGS -->
                 <div class="panel recent-bookings">
 
                     <div class="panel-heading">
-
                         <h3>▣ Recent Bookings</h3>
-
                         <a href="admin-reservations.html">View All</a>
-
                     </div>
 
                     <div class="table-container">
-
                         <table>
-
                             <thead>
                                 <tr>
                                     <th>ID</th>
@@ -222,104 +187,68 @@
                             </thead>
 
                             <tbody id="bookingTable"></tbody>
-
                         </table>
-
                     </div>
 
                 </div>
 
             </div>
 
-
-            <!-- RIGHT SIDE -->
             <div class="right-middle">
-
-                <!-- RECENT ACTIVITIES -->
                 <div class="panel activities-panel">
 
                     <div class="panel-heading">
-
                         <h3>◷ Recent Activities</h3>
-
                         <a href="admin-reservations.html">View All</a>
-
                     </div>
 
-
                     <div class="activity">
-
                         <div class="activity-icon green">✓</div>
-
                         <div class="activity-details">
                             <h4>New booking confirmed</h4>
                             <p>RH-2026-00125</p>
                         </div>
-
                         <small>10:24 AM</small>
-
                     </div>
 
-
                     <div class="activity">
-
                         <div class="activity-icon blue">♙</div>
-
                         <div class="activity-details">
                             <h4>New customer registered</h4>
                             <p>Juan Dela Cruz</p>
                         </div>
-
                         <small>09:45 AM</small>
-
                     </div>
 
-
                     <div class="activity">
-
                         <div class="activity-icon purple">▤</div>
-
                         <div class="activity-details">
                             <h4>Payment received</h4>
                             <p>₱1,300</p>
                         </div>
-
                         <small>09:32 AM</small>
-
                     </div>
 
-
                     <div class="activity">
-
                         <div class="activity-icon yellow">⬡</div>
-
                         <div class="activity-details">
                             <h4>Equipment returned</h4>
                             <p>Plastic chair (16 pcs)</p>
                         </div>
-
                         <small>06:16 AM</small>
-
                     </div>
 
-
                     <div class="activity">
-
                         <div class="activity-icon blue">▣</div>
-
                         <div class="activity-details">
                             <h4>Booking created</h4>
                             <p>RH-2026-00124</p>
                         </div>
-
                         <small>Yesterday</small>
-
                     </div>
 
                 </div>
 
-
-                <!-- QUICK ACTIONS -->
                 <div class="panel quick-actions">
 
                     <h3>Quick Actions</h3>
@@ -331,18 +260,15 @@
                             <p>Add New Booking</p>
                         </a>
 
-
                         <a href="admin-equipment.html" class="quick-card quick-green">
                             <span>⬡</span>
                             <p>Management Equipment</p>
                         </a>
 
-
                         <a href="admin-customers.html" class="quick-card quick-purple">
                             <span>♙</span>
                             <p>View Customer</p>
                         </a>
-
 
                         <a href="admin-reports.html" class="quick-card quick-indigo">
                             <span>▥</span>
@@ -357,8 +283,6 @@
 
         </section>
 
-
-        <!-- FOOTER -->
         <footer>
             © 2026 RentalHub. All Rights Reserved.
         </footer>
@@ -367,12 +291,34 @@
 
 </div>
 
-
-<!-- JAVASCRIPT -->
 <script src="admindashboard.js"></script>
 
+<script>
+    function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const menuButton = document.querySelector(".menu-toggle");
+        const isOpen = sidebar.classList.toggle("menu-open");
 
-<!-- LOGOUT MODAL -->
+        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    }
+
+    // Close the mobile menu after choosing a navigation link.
+    document.querySelectorAll(".sidebar-menu a, .sidebar-bottom a").forEach(link => {
+        link.addEventListener("click", () => {
+            const sidebar = document.querySelector(".sidebar");
+            const menuButton = document.querySelector(".menu-toggle");
+
+            sidebar.classList.remove("menu-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation menu");
+        });
+    });
+</script>
+
 <div class="logout-modal" id="logoutModal">
 
     <div class="logout-content">
