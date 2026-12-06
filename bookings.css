@@ -16,7 +16,6 @@ body {
     min-height: 100vh;
 }
 
-
 .sidebar {
     width: 220px;
     min-height: 100vh;
@@ -26,6 +25,7 @@ body {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    position: relative;
 }
 
 .brand {
@@ -54,6 +54,31 @@ body {
 .brand small {
     font-size: 8px;
     color: #ddd;
+}
+.menu-toggle {
+    display: none;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    border-radius: 3px;
+    background: white;
 }
 
 .side-menu {
@@ -135,7 +160,6 @@ body {
     place-items: center;
     font-weight: 700;
 }
-
 
 .booking-stats {
     display: grid;
@@ -255,6 +279,7 @@ body {
 .reset-btn:hover {
     background: #f0f3ff;
 }
+
 
 
 .table-section {
@@ -409,7 +434,6 @@ td input {
     font-size: 10px;
 }
 
-/* MODAL */
 
 .modal {
     display: none;
@@ -487,6 +511,7 @@ td input {
 }
 
 @media (max-width: 650px) {
+
     .admin-layout {
         flex-direction: column;
     }
@@ -494,19 +519,37 @@ td input {
     .sidebar {
         width: 100%;
         min-height: auto;
+        padding: 15px;
     }
 
     .brand {
-        margin-bottom: 20px;
+        margin-bottom: 0;
+        padding-right: 55px;
+    }
+
+    /* SHOW HAMBURGER BUTTON */
+    .menu-toggle {
+        display: flex;
     }
 
     .side-menu {
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .sidebar.menu-open .side-menu {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .logout {
+        display: none;
         margin-top: 15px;
+    }
+
+    .sidebar.menu-open .logout {
+        display: flex;
     }
 
     .main-content {
@@ -529,6 +572,7 @@ td input {
         flex: 1 1 120px;
     }
 }
+
 
 .logout-modal {
     display: none;
