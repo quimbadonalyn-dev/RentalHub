@@ -17,8 +17,18 @@
 <div class="admin-layout">
 
     <aside class="sidebar">
+
+        <button class="menu-toggle" type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <div class="brand">
-            <img src="logo.png" alt="cit_g1">
+            <img src="logo.png" alt="RentalHub Logo">
             <div>
                 <h2>Rental<span>Hub</span></h2>
                 <small>Rent. Plan. Celebrate</small>
@@ -33,7 +43,10 @@
             <a href="reports.html">▥ <span>Reports</span></a>
         </nav>
 
-        <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥ Log Out</a>
+        <a href="logout.html" class="logout" onclick="openLogout(); return false;">
+            ⇥ Log Out
+        </a>
+
     </aside>
 
 
@@ -57,12 +70,10 @@
 
         <div class="equipment-layout">
 
-            <!-- LEFT: EQUIPMENT FORM -->
             <section class="form-panel">
 
                 <form id="equipmentForm">
 
-                    <!-- IMAGE UPLOAD -->
                     <div class="form-section">
                         <h3>Image Upload</h3>
                         <label>Image <span class="required">*</span></label>
@@ -90,8 +101,6 @@
                         </div>
                     </div>
 
-
-                    <!-- BASIC INFORMATION -->
                     <div class="form-section basic-section">
 
                         <h3>Basic Information</h3>
@@ -153,8 +162,6 @@
 
                         </div>
 
-
-                        <!-- TOGGLES -->
                         <div class="toggle-row">
 
                             <div class="toggle-group">
@@ -183,8 +190,6 @@
 
                         </div>
 
-
-                        <!-- BUTTONS -->
                         <div class="form-buttons">
                             <button type="button" class="cancel-btn"
                                     onclick="cancelEditing()">Cancel</button>
@@ -200,7 +205,6 @@
             </section>
 
 
-            <!-- RIGHT: EQUIPMENT REVIEW -->
             <aside class="review-panel">
 
                 <h3>Equipment Review</h3>
@@ -261,6 +265,34 @@
 </div>
 
 <script src="adminequipment.js"></script>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const menuButton = document.querySelector(".menu-toggle");
+
+        const isOpen = sidebar.classList.toggle("menu-open");
+
+        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    }
+
+    // Close the mobile menu after selecting a navigation link
+    document.querySelectorAll(".side-menu a, .logout").forEach(link => {
+        link.addEventListener("click", () => {
+            const sidebar = document.querySelector(".sidebar");
+            const menuButton = document.querySelector(".menu-toggle");
+
+            sidebar.classList.remove("menu-open");
+
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation menu");
+        });
+    });
+</script>
 
 <div class="logout-modal" id="logoutModal">
     <div class="logout-content">
