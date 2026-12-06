@@ -16,7 +16,6 @@ body {
     min-height: 100vh;
 }
 
-
 .sidebar {
     width: 220px;
     min-height: 100vh;
@@ -26,6 +25,7 @@ body {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    position: relative;
 }
 
 .brand {
@@ -54,6 +54,26 @@ body {
 .brand small {
     font-size: 8px;
     color: #ddd;
+}
+
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 3px;
+    background: #fff;
+    transition: 0.2s ease;
 }
 
 .side-menu {
@@ -141,7 +161,6 @@ body {
     font-weight: 700;
 }
 
-
 .equipment-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
@@ -170,6 +189,7 @@ body {
 .required {
     color: #e34b4b;
 }
+
 
 
 .image-upload-area {
@@ -250,7 +270,6 @@ body {
     display: block;
 }
 
-/* BASIC INFORMATION */
 
 .basic-section {
     margin-top: 72px;
@@ -325,8 +344,6 @@ body {
     outline: none;
 }
 
-/* TOGGLE SWITCHES */
-
 .toggle-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -392,6 +409,7 @@ body {
     color: #28a653;
 }
 
+
 /* FORM BUTTONS */
 
 .form-buttons {
@@ -422,6 +440,7 @@ body {
 .save-btn:hover {
     background: #006dcc;
 }
+
 
 /* EQUIPMENT REVIEW */
 
@@ -524,6 +543,8 @@ body {
 }
 
 
+/* TABLET */
+
 @media (max-width: 1050px) {
     .equipment-layout {
         grid-template-columns: 1fr;
@@ -534,27 +555,53 @@ body {
     }
 }
 
+
+/* MOBILE HAMBURGER MENU */
+
 @media (max-width: 650px) {
+
     .admin-layout {
         flex-direction: column;
     }
 
     .sidebar {
+        position: relative;
         width: 100%;
         min-height: auto;
+        padding: 15px;
     }
 
     .brand {
-        margin-bottom: 20px;
+        margin-bottom: 0;
+        padding-right: 55px;
     }
 
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        z-index: 1001;
+    }
+
+    /* Hide navigation links until hamburger is clicked */
     .side-menu {
+        display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+    }
+
+    .sidebar.menu-open .side-menu {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .logout {
+        display: none;
         margin-top: 15px;
+    }
+
+    .sidebar.menu-open .logout {
+        display: flex;
     }
 
     .main-content {
@@ -592,6 +639,9 @@ body {
         height: 190px;
     }
 }
+
+
+/* LOGOUT MODAL */
 
 .logout-modal {
     display: none;
