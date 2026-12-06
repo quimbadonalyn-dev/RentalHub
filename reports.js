@@ -1,16 +1,17 @@
+
 window.toggleSidebar = function () {
+
     const sidebar = document.getElementById("sidebar");
+    const menuButton = document.querySelector(".menu-toggle");
 
     if (!sidebar) {
-        console.log("Sidebar not found!");
+        console.error("Sidebar not found!");
         return;
     }
 
     sidebar.classList.toggle("menu-open");
 
     const isOpen = sidebar.classList.contains("menu-open");
-
-    const menuButton = document.querySelector(".menu-toggle");
 
     if (menuButton) {
         menuButton.setAttribute("aria-expanded", isOpen);
@@ -19,23 +20,8 @@ window.toggleSidebar = function () {
             isOpen ? "Close navigation menu" : "Open navigation menu"
         );
     }
+
 };
-function toggleSidebar() {
-
-    const sidebar = document.getElementById("sidebar");
-    const menuButton = document.querySelector(".menu-toggle");
-
-    sidebar.classList.toggle("menu-open");
-
-    const isOpen = sidebar.classList.contains("menu-open");
-
-    menuButton.setAttribute("aria-expanded", isOpen);
-    menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-}
 
 const centerTextPlugin = {
     id: "centerText",
@@ -148,6 +134,7 @@ new Chart(document.getElementById("equipmentChart"), {
 
 });
 
+
 new Chart(document.getElementById("paymentChart"), {
 
     type: "doughnut",
@@ -186,6 +173,7 @@ new Chart(document.getElementById("paymentChart"), {
     }
 
 });
+
 
 let recentBookings = [
 
@@ -241,9 +229,12 @@ let recentBookings = [
 
 ];
 
+
 function displayRecentBookings() {
 
     let table = document.getElementById("bookingTable");
+
+    if (!table) return;
 
     table.innerHTML = "";
 
@@ -277,12 +268,11 @@ function displayRecentBookings() {
 
 }
 
+
 function viewBooking(reference) {
 
     let booking = recentBookings.find(function(item) {
-
         return item.reference === reference;
-
     });
 
     if (booking) {
@@ -300,7 +290,6 @@ function viewBooking(reference) {
 
 }
 
-
 displayRecentBookings();
 
 
@@ -310,13 +299,11 @@ function openLogout() {
 
 }
 
-
 function closeLogout() {
 
     document.getElementById("logoutModal").style.display = "none";
 
 }
-
 
 function confirmLogout() {
 
