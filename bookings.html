@@ -18,8 +18,18 @@
 
     <aside class="sidebar">
 
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <div class="brand">
-            <img src="logo.png" alt="cit_g1">
+            <img src="logo.png" alt="RentalHub Logo">
             <div>
                 <h2>Rental<span>Hub</span></h2>
                 <small>Rent. Plan. Celebrate</small>
@@ -34,14 +44,15 @@
             <a href="reports.html">▥ <span>Reports</span></a>
         </nav>
 
-        <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥</a>
+        <a href="logout.html" class="logout"
+           onclick="openLogout(); return false;">
+            ⇥ <span>Log Out</span>
         </a>
 
     </aside>
 
     <main class="main-content">
 
-        <!-- TOP BAR -->
         <header class="topbar">
             <div>
                 <h1>Bookings</h1>
@@ -104,8 +115,11 @@
                     placeholder="Search by customer name, booking number or equipment...">
             </div>
 
-            <input type="date" id="startDate" class="filter-control" aria-label="Start date">
-            <input type="date" id="endDate" class="filter-control" aria-label="End date">
+            <input type="date" id="startDate"
+                   class="filter-control" aria-label="Start date">
+
+            <input type="date" id="endDate"
+                   class="filter-control" aria-label="End date">
 
             <select id="statusFilter" class="filter-control">
                 <option value="all">All Statuses</option>
@@ -174,11 +188,9 @@
     </div>
 </div>
 
-
-<script src="bookings.js"></script>
-
 <div class="logout-modal" id="logoutModal">
     <div class="logout-content">
+
         <div class="logout-icon">⇥</div>
 
         <h2>Log Out?</h2>
@@ -188,8 +200,11 @@
             <button class="cancel-logout" onclick="closeLogout()">Cancel</button>
             <button class="confirm-logout" onclick="confirmLogout()">Yes, Log Out</button>
         </div>
+
     </div>
 </div>
+
+<script src="bookings.js"></script>
 
 </body>
 </html>
