@@ -1,4 +1,25 @@
+window.toggleSidebar = function () {
+    const sidebar = document.getElementById("sidebar");
 
+    if (!sidebar) {
+        console.log("Sidebar not found!");
+        return;
+    }
+
+    sidebar.classList.toggle("menu-open");
+
+    const isOpen = sidebar.classList.contains("menu-open");
+
+    const menuButton = document.querySelector(".menu-toggle");
+
+    if (menuButton) {
+        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    }
+};
 function toggleSidebar() {
 
     const sidebar = document.getElementById("sidebar");
