@@ -409,9 +409,6 @@ body {
     color: #28a653;
 }
 
-
-/* FORM BUTTONS */
-
 .form-buttons {
     display: flex;
     justify-content: flex-end;
@@ -441,8 +438,6 @@ body {
     background: #006dcc;
 }
 
-
-/* EQUIPMENT REVIEW */
 
 .review-panel h3 {
     font-size: 13px;
@@ -583,8 +578,18 @@ body {
         right: 18px;
         z-index: 1001;
     }
+    .sidebar.menu-open {
+    z-index: 1000;
+}
 
-    /* Hide navigation links until hamburger is clicked */
+.sidebar.menu-open .side-menu {
+    display: grid !important;
+}
+
+.sidebar.menu-open .logout {
+    display: flex !important;
+}
+
     .side-menu {
         display: none;
         grid-template-columns: repeat(2, minmax(0, 1fr));
