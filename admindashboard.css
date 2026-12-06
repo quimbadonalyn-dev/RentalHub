@@ -16,6 +16,7 @@ body {
     min-height: 100vh;
 }
 
+/* HAMBURGER MENU */
 
 .menu-toggle {
     display: none;
@@ -109,6 +110,8 @@ body {
     gap: 10px;
 }
 
+/* MAIN CONTENT */
+
 .main-content {
     flex: 1;
     min-width: 0;
@@ -157,6 +160,8 @@ body {
     align-items: center;
     font-weight: 700;
 }
+
+/* STATISTICS CARDS */
 
 .stats-grid {
     display: grid;
@@ -227,6 +232,8 @@ body {
     font-size: 10px;
 }
 
+/* MIDDLE SECTION */
+
 .middle-section {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
@@ -244,6 +251,8 @@ body {
     gap: 18px;
     margin-bottom: 45px;
 }
+
+/* PANELS */
 
 .panel {
     background: #fff;
@@ -321,6 +330,8 @@ body {
     border-radius: 50%;
 }
 
+/* RECENT BOOKINGS */
+
 .panel-heading {
     display: flex;
     justify-content: space-between;
@@ -370,6 +381,8 @@ td:first-child {
     color: #191b69;
     font-weight: 700;
 }
+
+/* RECENT ACTIVITIES */
 
 .activities-panel {
     border-radius: 30px;
@@ -427,6 +440,8 @@ td:first-child {
     font-size: 9px;
     white-space: nowrap;
 }
+
+/* QUICK ACTIONS */
 
 .quick-actions {
     border-radius: 15px;
@@ -493,6 +508,8 @@ td:first-child {
     border-color: #c9c8f6;
 }
 
+/* FOOTER */
+
 footer {
     color: #aaa;
     text-align: center;
@@ -500,10 +517,10 @@ footer {
     padding: 25px;
 }
 
-
 /* TABLET RESPONSIVE */
 
 @media (max-width: 1150px) {
+
     .middle-section {
         grid-template-columns: 1fr;
     }
@@ -513,6 +530,7 @@ footer {
     }
 }
 
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 750px) {
 
@@ -535,7 +553,7 @@ footer {
     .menu-toggle {
         display: block;
         position: absolute;
-        top: 22px;
+        top: 18px;
         right: 18px;
         z-index: 1001;
     }
@@ -574,7 +592,6 @@ footer {
     }
 }
 
-
 /* SMALL MOBILE */
 
 @media (max-width: 480px) {
@@ -595,7 +612,6 @@ footer {
         gap: 10px;
     }
 }
-
 
 /* LOGOUT MODAL */
 
