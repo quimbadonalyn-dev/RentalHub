@@ -98,13 +98,37 @@ let bookings = [
     }
 ];
 
+
+function toggleSidebar() {
+
+    const sidebar = document.querySelector(".sidebar");
+    const menuButton = document.querySelector(".menu-toggle");
+
+    if (!sidebar || !menuButton) return;
+
+    const isOpen = sidebar.classList.toggle("menu-open");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+
+    menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+}
+
+
 function displayBookings() {
 
     let table = document.getElementById("bookingsTable");
+
     let search = document.getElementById("searchInput").value.toLowerCase();
+
     let status = document.getElementById("statusFilter").value;
+
     let payment = document.getElementById("paymentFilter").value;
+
     let startDate = document.getElementById("startDate").value;
+
     let endDate = document.getElementById("endDate").value;
 
     table.innerHTML = "";
@@ -135,7 +159,6 @@ function displayBookings() {
                matchesEnd;
     });
 
-
     filteredBookings.forEach(function(booking) {
 
         let initials = booking.customer
@@ -164,7 +187,13 @@ function displayBookings() {
 
                 <td>
                     <span class="booking-number">${booking.id}</span>
-                    <span class="sub-text">${new Date(booking.date + "T12:00:00").toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})}</span>
+                    <span class="sub-text">
+                        ${new Date(booking.date + "T12:00:00").toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric"
+                        })}
+                    </span>
                 </td>
 
                 <td>
@@ -205,9 +234,14 @@ function displayBookings() {
 
                 <td>
                     <div class="action-buttons">
-                        <button title="View" onclick="viewBooking('${booking.id}')">◉</button>
-                        <button title="Edit status" onclick="editBooking('${booking.id}')">✎</button>
-                        <button title="More actions" onclick="moreActions('${booking.id}')">•••</button>
+                        <button title="View"
+                            onclick="viewBooking('${booking.id}')">◉</button>
+
+                        <button title="Edit status"
+                            onclick="editBooking('${booking.id}')">✎</button>
+
+                        <button title="More actions"
+                            onclick="moreActions('${booking.id}')">•••</button>
                     </div>
                 </td>
             </tr>
@@ -217,6 +251,9 @@ function displayBookings() {
     document.getElementById("resultCount").textContent =
         "Showing " + filteredBookings.length + " of " +
         bookings.length + " bookings";
+
+    // RESET SELECT ALL WHEN TABLE CHANGES
+    document.getElementById("selectAll").checked = false;
 
     updateStatistics();
 }
@@ -236,6 +273,7 @@ function updateStatistics() {
         bookings.filter(b => b.status === "Cancelled").length;
 }
 
+
 document.getElementById("searchInput")
     .addEventListener("input", displayBookings);
 
@@ -251,16 +289,22 @@ document.getElementById("startDate")
 document.getElementById("endDate")
     .addEventListener("change", displayBookings);
 
+
 function resetFilters() {
 
     document.getElementById("searchInput").value = "";
+
     document.getElementById("startDate").value = "";
+
     document.getElementById("endDate").value = "";
+
     document.getElementById("statusFilter").value = "all";
+
     document.getElementById("paymentFilter").value = "all";
 
     displayBookings();
 }
+
 
 document.getElementById("selectAll")
     .addEventListener("change", function() {
@@ -268,9 +312,10 @@ document.getElementById("selectAll")
         let checkboxes = document.querySelectorAll(".booking-check");
 
         checkboxes.forEach(function(box) {
-            box.checked = document.getElementById("selectAll").checked;
-        });
+            box.checked = this.checked;
+        }, this);
     });
+
 
 function viewBooking(id) {
 
@@ -279,6 +324,7 @@ function viewBooking(id) {
     if (!booking) return;
 
     document.getElementById("bookingDetails").innerHTML = `
+
         <div class="detail-row">
             <span>Booking Number</span>
             <span>${booking.id}</span>
@@ -330,9 +376,12 @@ function viewBooking(id) {
     document.getElementById("bookingModal").style.display = "flex";
 }
 
+
 function closeModal() {
+
     document.getElementById("bookingModal").style.display = "none";
 }
+
 
 function editBooking(id) {
 
@@ -356,12 +405,17 @@ function editBooking(id) {
     ];
 
     if (allowedStatuses.includes(newStatus.trim())) {
+
         booking.status = newStatus.trim();
+
         displayBookings();
+
     } else {
+
         alert("Invalid status. Please try again.");
     }
 }
+
 
 function moreActions(id) {
 
@@ -370,7 +424,8 @@ function moreActions(id) {
     if (!booking) return;
 
     let action = confirm(
-        "Cancel booking " + id + "?\n\nClick OK to cancel this booking."
+        "Cancel booking " + id +
+        "?\n\nClick OK to cancel this booking."
     );
 
     if (action) {
@@ -383,8 +438,21 @@ function moreActions(id) {
     }
 }
 
-function confirmLogout() {
-    return confirm("Are you sure you want to log out?");
+
+function openLogout() {
+
+    document.getElementById("logoutModal").style.display = "flex";
 }
+
+function closeLogout() {
+
+    document.getElementById("logoutModal").style.display = "none";
+}
+
+function confirmLogout() {
+
+    window.location.href = "admin.html";
+}
+
 
 displayBookings();
