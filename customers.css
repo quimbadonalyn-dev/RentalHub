@@ -16,7 +16,6 @@ body {
     min-height: 100vh;
 }
 
-
 .sidebar {
     width: 220px;
     min-height: 100vh;
@@ -26,6 +25,8 @@ body {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    position: relative;
+    z-index: 1000;
 }
 
 .brand {
@@ -90,6 +91,31 @@ body {
     font-size: 12px;
 }
 
+.menu-toggle {
+    display: none;
+    width: 38px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+
 .main-content {
     flex: 1;
     min-width: 0;
@@ -134,8 +160,6 @@ body {
     place-items: center;
     font-weight: 700;
 }
-
-
 
 .customer-stats {
     display: grid;
@@ -199,7 +223,6 @@ body {
     color: #aaa;
 }
 
-
 .filter-section {
     display: flex;
     align-items: center;
@@ -256,7 +279,6 @@ body {
 .reset-btn:hover {
     background: #f0f3ff;
 }
-
 
 .table-container {
     width: 100%;
@@ -405,7 +427,6 @@ td input {
     font-size: 10px;
 }
 
-
 .modal {
     display: none;
     position: fixed;
@@ -501,6 +522,7 @@ td input {
 }
 
 @media (max-width: 650px) {
+
     .admin-layout {
         flex-direction: column;
     }
@@ -508,26 +530,61 @@ td input {
     .sidebar {
         width: 100%;
         min-height: auto;
+        height: auto;
+        padding: 15px;
+        position: relative;
     }
 
     .brand {
-        margin-bottom: 20px;
+        margin-bottom: 0;
+        padding-right: 50px;
+    }
+
+    .menu-toggle {
+        display: flex;
     }
 
     .side-menu {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .sidebar.menu-open .side-menu {
+        display: flex;
+    }
+
+    .side-menu a {
+        display: flex;
+        width: 100%;
+        text-align: left;
     }
 
     .logout {
-        margin-top: 15px;
+        display: none;
+        margin-top: 12px;
+    }
+
+    .sidebar.menu-open .logout {
+        display: flex;
     }
 
     .main-content {
         padding: 18px 12px;
     }
 
+    .topbar {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .admin-info {
+        gap: 7px;
+    }
+
     .customer-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -539,7 +596,6 @@ td input {
         flex: 1 1 120px;
     }
 }
-
 
 .logout-modal {
     display: none;
@@ -616,4 +672,3 @@ td input {
 .confirm-logout:hover {
     background: #1685e8;
 }
-
