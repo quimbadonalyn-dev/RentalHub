@@ -264,36 +264,6 @@
     </main>
 </div>
 
-<script src="adminequipment.js"></script>
-
-<script>
-    function toggleSidebar() {
-        const sidebar = document.querySelector(".sidebar");
-        const menuButton = document.querySelector(".menu-toggle");
-
-        const isOpen = sidebar.classList.toggle("menu-open");
-
-        menuButton.setAttribute("aria-expanded", isOpen);
-        menuButton.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
-        );
-    }
-
-    // Close the mobile menu after selecting a navigation link
-    document.querySelectorAll(".side-menu a, .logout").forEach(link => {
-        link.addEventListener("click", () => {
-            const sidebar = document.querySelector(".sidebar");
-            const menuButton = document.querySelector(".menu-toggle");
-
-            sidebar.classList.remove("menu-open");
-
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Open navigation menu");
-        });
-    });
-</script>
-
 <div class="logout-modal" id="logoutModal">
     <div class="logout-content">
         <div class="logout-icon">⇥</div>
@@ -307,6 +277,6 @@
         </div>
     </div>
 </div>
-
+<script src="adminequipment.js"></script>
 </body>
 </html>
