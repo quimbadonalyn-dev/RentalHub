@@ -16,15 +16,25 @@
 
 <div class="admin-layout">
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
-            <img src="logo.png" alt="cit_g1">
+            <img src="logo.png" alt="RentalHub Logo">
             <div>
                 <h2>Rental<span>Hub</span></h2>
                 <small>Rent. Plan. Celebrate</small>
             </div>
         </div>
+
+        <button class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
         <nav class="side-menu">
             <a href="admindashboard.html">⌂ <span>Dashboard</span></a>
@@ -34,9 +44,8 @@
             <a href="reports.html">▥ <span>Reports</span></a>
         </nav>
 
-        <a href="logout.html" class="logout" onclick="openLogout(); return false;">⇥ Log Out</a>
-
-        </a>
+        <a href="logout.html" class="logout"
+           onclick="openLogout(); return false;">⇥ Log Out</a>
 
     </aside>
 
@@ -179,9 +188,6 @@
     </div>
 </div>
 
-
-<script src="customers.js"></script>
-
 <div class="logout-modal" id="logoutModal">
     <div class="logout-content">
         <div class="logout-icon">⇥</div>
@@ -195,5 +201,7 @@
         </div>
     </div>
 </div>
+
+<script src="customers.js"></script>
 </body>
 </html>
