@@ -1,4 +1,21 @@
 
+function toggleSidebar() {
+
+    const sidebar = document.getElementById("sidebar");
+    const menuButton = document.querySelector(".menu-toggle");
+
+    sidebar.classList.toggle("menu-open");
+
+    const isOpen = sidebar.classList.contains("menu-open");
+
+    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+}
+
 const centerTextPlugin = {
     id: "centerText",
 
@@ -13,7 +30,6 @@ const centerTextPlugin = {
 
         ctx.save();
 
-        // NUMBER INSIDE CHART
         ctx.font = "bold 25px Poppins";
         ctx.fillStyle = "#191b69";
         ctx.textAlign = "center";
@@ -21,7 +37,6 @@ const centerTextPlugin = {
 
         ctx.fillText(options.text, centerX, centerY - 9);
 
-        // LABEL UNDER NUMBER
         ctx.font = "11px Poppins";
         ctx.fillStyle = "#888";
 
@@ -33,13 +48,20 @@ const centerTextPlugin = {
 
 Chart.register(centerTextPlugin);
 
-
 new Chart(document.getElementById("bookingChart"), {
 
     type: "line",
 
     data: {
-        labels: ["Sep 14", "Sep 15", "Sep 16", "Sep 17", "Sep 18", "Sep 19", "Sep 20"],
+        labels: [
+            "Sep 14",
+            "Sep 15",
+            "Sep 16",
+            "Sep 17",
+            "Sep 18",
+            "Sep 19",
+            "Sep 20"
+        ],
 
         datasets: [{
             label: "Bookings",
@@ -105,7 +127,6 @@ new Chart(document.getElementById("equipmentChart"), {
 
 });
 
-
 new Chart(document.getElementById("paymentChart"), {
 
     type: "doughnut",
@@ -144,8 +165,6 @@ new Chart(document.getElementById("paymentChart"), {
     }
 
 });
-
-
 
 let recentBookings = [
 
@@ -200,7 +219,6 @@ let recentBookings = [
     }
 
 ];
-
 
 function displayRecentBookings() {
 
@@ -261,6 +279,7 @@ function viewBooking(reference) {
 
 }
 
+
 displayRecentBookings();
 
 
@@ -270,11 +289,13 @@ function openLogout() {
 
 }
 
+
 function closeLogout() {
 
     document.getElementById("logoutModal").style.display = "none";
 
 }
+
 
 function confirmLogout() {
 
